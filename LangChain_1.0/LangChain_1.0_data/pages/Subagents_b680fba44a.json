@@ -1,0 +1,48 @@
+{
+  "title": "Subagents",
+  "content": "Source: https://docs.langchain.com/oss/python/deepagents/subagents\n\nLearn how to use subagents to delegate work and keep context clean\n\nDeep agents can create subagents to delegate work. You can specify custom subagents in the `subagents` parameter. Subagents are useful for [context quarantine](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html#context-quarantine) (keeping the main agent's context clean) and for providing specialized instructions.\n\n## Why use subagents?\n\nSubagents solve the **context bloat problem**. When agents use tools with large outputs (web search, file reads, database queries), the context window fills up quickly with intermediate results. Subagents isolate this detailed work—the main agent receives only the final result, not the dozens of tool calls that produced it.\n\n**When to use subagents:**\n\n* ✅ Multi-step tasks that would clutter the main agent's context\n* ✅ Specialized domains that need custom instructions or tools\n* ✅ Tasks requiring different model capabilities\n* ✅ When you want to keep the main agent focused on high-level coordination\n\n**When NOT to use subagents:**\n\n* ❌ Simple, single-step tasks\n* ❌ When you need to maintain intermediate context\n* ❌ When the overhead outweighs benefits\n\n`subagents` should be a list of dictionaries or `CompiledSubAgent` objects. There are two types:\n\n### SubAgent (Dictionary-based)\n\nFor most use cases, define subagents as dictionaries:\n\n* **name** (`str`): Unique identifier for the subagent. The main agent uses this name when calling the `task()` tool.\n* **description** (`str`): What this subagent does. Be specific and action-oriented. The main agent uses this to decide when to delegate.\n* **system\\_prompt** (`str`): Instructions for the subagent. Include tool usage guidance and output format requirements.\n* **tools** (`List[Callable]`): Tools the subagent can use. Keep this minimal and include only what's needed.\n\n* **model** (`str | BaseChatModel`): Override the main agent's model. Use the format `\"provider:model-name\"` (for example, `\"openai:gpt-4o\"`).\n* **middleware** (`List[Middleware]`): Additional middleware for custom behavior, logging, or rate limiting.\n* **interrupt\\_on** (`Dict[str, bool]`): Configure human-in-the-loop for specific tools. Requires a checkpointer.\n\nFor complex workflows, use a pre-built LangGraph graph:\n\n* **name** (`str`): Unique identifier\n* **description** (`str`): What this subagent does\n* **runnable** (`Runnable`): A compiled LangGraph graph (must call `.compile()` first)\n\n## Using CompiledSubAgent\n\nFor more complex use cases, you can provide your own pre-built LangGraph graph as a subagent:\n\n```python  theme={null}\nfrom deepagents import create_deep_agent, CompiledSubAgent\nfrom langchain.agents import create_agent",
+  "code_samples": [
+    {
+      "code": "## Why use subagents?\n\nSubagents solve the **context bloat problem**. When agents use tools with large outputs (web search, file reads, database queries), the context window fills up quickly with intermediate results. Subagents isolate this detailed work—the main agent receives only the final result, not the dozens of tool calls that produced it.\n\n**When to use subagents:**\n\n* ✅ Multi-step tasks that would clutter the main agent's context\n* ✅ Specialized domains that need custom instructions or tools\n* ✅ Tasks requiring different model capabilities\n* ✅ When you want to keep the main agent focused on high-level coordination\n\n**When NOT to use subagents:**\n\n* ❌ Simple, single-step tasks\n* ❌ When you need to maintain intermediate context\n* ❌ When the overhead outweighs benefits\n\n## Configuration\n\n`subagents` should be a list of dictionaries or `CompiledSubAgent` objects. There are two types:\n\n### SubAgent (Dictionary-based)\n\nFor most use cases, define subagents as dictionaries:\n\n**Required fields:**\n\n* **name** (`str`): Unique identifier for the subagent. The main agent uses this name when calling the `task()` tool.\n* **description** (`str`): What this subagent does. Be specific and action-oriented. The main agent uses this to decide when to delegate.\n* **system\\_prompt** (`str`): Instructions for the subagent. Include tool usage guidance and output format requirements.\n* **tools** (`List[Callable]`): Tools the subagent can use. Keep this minimal and include only what's needed.\n\n**Optional fields:**\n\n* **model** (`str | BaseChatModel`): Override the main agent's model. Use the format `\"provider:model-name\"` (for example, `\"openai:gpt-4o\"`).\n* **middleware** (`List[Middleware]`): Additional middleware for custom behavior, logging, or rate limiting.\n* **interrupt\\_on** (`Dict[str, bool]`): Configure human-in-the-loop for specific tools. Requires a checkpointer.\n\n### CompiledSubAgent\n\nFor complex workflows, use a pre-built LangGraph graph:\n\n**Fields:**\n\n* **name** (`str`): Unique identifier\n* **description** (`str`): What this subagent does\n* **runnable** (`Runnable`): A compiled LangGraph graph (must call `.compile()` first)\n\n## Using SubAgent",
+      "language": "unknown"
+    },
+    {
+      "code": "## Using CompiledSubAgent\n\nFor more complex use cases, you can provide your own pre-built LangGraph graph as a subagent:",
+      "language": "unknown"
+    }
+  ],
+  "headings": [
+    {
+      "level": "h2",
+      "text": "Why use subagents?",
+      "id": "why-use-subagents?"
+    },
+    {
+      "level": "h2",
+      "text": "Configuration",
+      "id": "configuration"
+    },
+    {
+      "level": "h3",
+      "text": "SubAgent (Dictionary-based)",
+      "id": "subagent-(dictionary-based)"
+    },
+    {
+      "level": "h3",
+      "text": "CompiledSubAgent",
+      "id": "compiledsubagent"
+    },
+    {
+      "level": "h2",
+      "text": "Using SubAgent",
+      "id": "using-subagent"
+    },
+    {
+      "level": "h2",
+      "text": "Using CompiledSubAgent",
+      "id": "using-compiledsubagent"
+    }
+  ],
+  "url": "llms-txt#subagents",
+  "links": []
+}

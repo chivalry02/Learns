@@ -1,0 +1,28 @@
+{
+  "title": "LangChain overview",
+  "content": "Source: https://docs.langchain.com/oss/python/langchain/overview\n\n<Callout icon=\"bullhorn\" color=\"#DFC5FE\" iconType=\"regular\">\n  **LangChain v1.0 is now available!**\n\nFor a complete list of changes and instructions on how to upgrade your code, see the [release notes](/oss/python/releases/langchain-v1) and [migration guide](/oss/python/migrate/langchain-v1).\n\nIf you encounter any issues or have feedback, please [open an issue](https://github.com/langchain-ai/docs/issues/new?template=01-langchain.yml) so we can improve. To view v0.x documentation, [go to the archived content](https://github.com/langchain-ai/langchain/tree/v0.3/docs/docs).\n</Callout>\n\nLangChain is the easiest way to start building agents and applications powered by LLMs. With under 10 lines of code, you can connect to OpenAI, Anthropic, Google, and [more](/oss/python/integrations/providers/overview). LangChain provides a pre-built agent architecture and model integrations to help you get started quickly and seamlessly incorporate LLMs into your agents and applications.\n\nWe recommend you use LangChain if you want to quickly build agents and autonomous applications. Use [LangGraph](/oss/python/langgraph/overview), our low-level agent orchestration framework and runtime, when you have more advanced needs that require a combination of deterministic and agentic workflows, heavy customization, and carefully controlled latency.\n\nLangChain [agents](/oss/python/langchain/agents) are built on top of LangGraph in order to provide durable execution, streaming, human-in-the-loop, persistence, and more. You do not need to know LangGraph for basic LangChain agent usage.\n\n## <Icon icon=\"download\" size={20} /> Install\n\n## <Icon icon=\"wand-magic-sparkles\" /> Create an agent\n\n```python  theme={null}",
+  "code_samples": [
+    {
+      "code": "",
+      "language": "unknown"
+    },
+    {
+      "code": "</CodeGroup>\n\n## <Icon icon=\"wand-magic-sparkles\" /> Create an agent",
+      "language": "unknown"
+    }
+  ],
+  "headings": [
+    {
+      "level": "h2",
+      "text": "<Icon icon=\"download\" size={20} /> Install",
+      "id": "<icon-icon=\"download\"-size={20}-/>-install"
+    },
+    {
+      "level": "h2",
+      "text": "<Icon icon=\"wand-magic-sparkles\" /> Create an agent",
+      "id": "<icon-icon=\"wand-magic-sparkles\"-/>-create-an-agent"
+    }
+  ],
+  "url": "llms-txt#langchain-overview",
+  "links": []
+}

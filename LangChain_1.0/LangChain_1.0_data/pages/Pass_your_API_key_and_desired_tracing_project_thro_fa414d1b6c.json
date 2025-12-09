@@ -1,0 +1,8 @@
+{
+  "title": "Pass your API key and desired tracing project through headers",
+  "content": "export OTEL_EXPORTER_OTLP_HEADERS=\"x-api-key=<api-key>,Langsmith-Project=<project-name>\"",
+  "code_samples": [],
+  "headings": [],
+  "url": "llms-txt#pass-your-api-key-and-desired-tracing-project-through-headers",
+  "links": []
+}

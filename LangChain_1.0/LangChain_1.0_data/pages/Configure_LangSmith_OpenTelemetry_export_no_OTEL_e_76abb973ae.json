@@ -1,0 +1,37 @@
+{
+  "title": "Configure LangSmith OpenTelemetry export (no OTEL env vars or headers needed)",
+  "content": "configure(project_name=\"adk-otel-demo\")\n\nasync def main():\n    agent = LlmAgent(\n        name=\"travel_assistant\",\n        model=\"gemini-2.5-flash-lite\",\n        instruction=\"You are a helpful travel assistant.\",\n    )\n\nsession_service = InMemorySessionService()\n    runner = Runner(app_name=\"travel_app\", agent=agent, session_service=session_service)\n\nuser_id = \"user_123\"\n    session_id = \"session_abc\"\n    await session_service.create_session(app_name=\"travel_app\", user_id=user_id, session_id=session_id)\n\nnew_message = types.Content(parts=[types.Part(text=\"Hi! Recommend a weekend trip to Paris.\")], role=\"user\")\n\nfor event in runner.run(user_id=user_id, session_id=session_id, new_message=new_message):\n        print(event)\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\nyaml  theme={null}\n   receivers:\n     otlp:\n       protocols:\n         grpc:\n           endpoint: 0.0.0.0:4317\n         http:\n           endpoint: 0.0.0.0:4318\n\nprocessors:\n     batch:\n\nexporters:\n     otlphttp/langsmith:\n       endpoint: https://api.smith.langchain.com/otel/v1/traces\n       headers:\n         x-api-key: ${env:LANGSMITH_API_KEY}\n         Langsmith-Project: my_project\n     otlphttp/other_provider:\n       endpoint: https://otel.your-provider.com/v1/traces\n       headers:\n         api-key: ${env:OTHER_PROVIDER_API_KEY}\n\nservice:\n     pipelines:\n       traces:\n         receivers: [otlp]\n         processors: [batch]\n         exporters: [otlphttp/langsmith, otlphttp/other_provider]\n   python  theme={null}\n   import os\n   from opentelemetry import trace\n   from opentelemetry.sdk.trace import TracerProvider\n   from opentelemetry.sdk.trace.export import BatchSpanProcessor\n   from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter\n   from langchain_openai import ChatOpenAI\n   from langchain_core.prompts import ChatPromptTemplate\n\n# Point to your local OpenTelemetry Collector\n   otlp_exporter = OTLPSpanExporter(\n       endpoint=\"http://localhost:4318/v1/traces\"\n   )\n   provider = TracerProvider()\n   processor = BatchSpanProcessor(otlp_exporter)\n   provider.add_span_processor(processor)\n   trace.set_tracer_provider(provider)\n\n# Set environment variables for LangChain\n   os.environ[\"LANGSMITH_OTEL_ENABLED\"] = \"true\"\n   os.environ[\"LANGSMITH_TRACING\"] = \"true\"\n\n# Create and run a LangChain application\n   prompt = ChatPromptTemplate.from_template(\"Tell me a joke about {topic}\")\n   model = ChatOpenAI()\n   chain = prompt | model\n   result = chain.invoke({\"topic\": \"programming\"})\n   print(result.content)\n   python  theme={null}\nimport os\nfrom opentelemetry import trace\nfrom opentelemetry.propagate import inject, extract\nfrom opentelemetry.sdk.trace import TracerProvider\nfrom opentelemetry.sdk.trace.export import BatchSpanProcessor\nfrom opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter\nimport requests\nfrom langchain_openai import ChatOpenAI\nfrom langchain_core.prompts import ChatPromptTemplate",
+  "code_samples": [
+    {
+      "code": "<Note>\n  You do not need to set OTEL environment variables or exporters. `configure()` wires them for LangSmith automatically; instrumentors (like `GoogleADKInstrumentor`) create the spans.\n</Note>\n\n5. View the trace in your LangSmith dashboard ([example](https://smith.langchain.com/public/106f5bed-edca-4357-91a5-80089252c9ed/r)).\n\n## Advanced configuration\n\n### Use OpenTelemetry Collector for fan-out\n\nFor more advanced scenarios, you can use the OpenTelemetry Collector to fan out your telemetry data to multiple destinations. This is a more scalable approach than configuring multiple exporters in your application code.\n\n1. [Install the OpenTelemetry Collector](https://opentelemetry.io/docs/collector/getting-started/) for your environment.\n\n2. Create a configuration file (e.g., `otel-collector-config.yaml`) that exports to multiple destinations:",
+      "language": "unknown"
+    },
+    {
+      "code": "3. Configure your application to send to the collector:",
+      "language": "unknown"
+    },
+    {
+      "code": "This approach offers several advantages:\n\n* Centralized configuration for all your telemetry destinations\n* Reduced overhead in your application code\n* Better scalability and resilience\n* Ability to add or remove destinations without changing application code\n\n### Distributed tracing with LangChain and OpenTelemetry\n\nDistributed tracing is essential when your LLM application spans multiple services or processes. OpenTelemetry's context propagation capabilities ensure that traces remain connected across service boundaries.\n\n#### Context propagation in distributed tracing\n\nIn distributed systems, context propagation passes trace metadata between services so that related spans are linked to the same trace:\n\n* **Trace ID**: A unique identifier for the entire trace\n* **Span ID**: A unique identifier for the current span\n* **Sampling Decision**: Indicates whether this trace should be sampled\n\n#### Set up distributed tracing with LangChain\n\nTo enable distributed tracing across multiple services:",
+      "language": "unknown"
+    }
+  ],
+  "headings": [
+    {
+      "level": "h2",
+      "text": "Advanced configuration",
+      "id": "advanced-configuration"
+    },
+    {
+      "level": "h3",
+      "text": "Use OpenTelemetry Collector for fan-out",
+      "id": "use-opentelemetry-collector-for-fan-out"
+    },
+    {
+      "level": "h3",
+      "text": "Distributed tracing with LangChain and OpenTelemetry",
+      "id": "distributed-tracing-with-langchain-and-opentelemetry"
+    }
+  ],
+  "url": "llms-txt#configure-langsmith-opentelemetry-export-(no-otel-env-vars-or-headers-needed)",
+  "links": []
+}

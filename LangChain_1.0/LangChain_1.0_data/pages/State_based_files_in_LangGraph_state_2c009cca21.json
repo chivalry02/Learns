@@ -1,0 +1,17 @@
+{
+  "title": "State-based (files in LangGraph state)",
+  "content": "agent = create_agent(\n    model=ChatAnthropic(model=\"claude-sonnet-4-5-20250929\"),\n    tools=[],\n    middleware=[\n        StateClaudeTextEditorMiddleware(),\n    ],\n)\npython  theme={null}\n  from langchain_anthropic import ChatAnthropic\n  from langchain_anthropic.middleware import (\n      StateClaudeTextEditorMiddleware,\n      FilesystemClaudeTextEditorMiddleware,\n  )\n  from langchain.agents import create_agent\n\n# State-based: Files persist in LangGraph state\n  agent_state = create_agent(\n      model=ChatAnthropic(model=\"claude-sonnet-4-5-20250929\"),\n      tools=[],\n      middleware=[\n          StateClaudeTextEditorMiddleware(\n              allowed_path_prefixes=[\"/project\"],\n          ),\n      ],\n  )\n\n# Filesystem-based: Files persist on disk\n  agent_fs = create_agent(\n      model=ChatAnthropic(model=\"claude-sonnet-4-5-20250929\"),\n      tools=[],\n      middleware=[\n          FilesystemClaudeTextEditorMiddleware(\n              root_path=\"/workspace\",\n              allowed_prefixes=[\"/src\"],\n              max_file_size_mb=10,\n          ),\n      ],\n  )\n  python  theme={null}\nfrom langchain_anthropic import ChatAnthropic\nfrom langchain_anthropic.middleware import StateClaudeMemoryMiddleware\nfrom langchain.agents import create_agent",
+  "code_samples": [
+    {
+      "code": "<Accordion title=\"Configuration options\">\n  **@\\[`StateClaudeTextEditorMiddleware`] (state-based)**\n\n  <ParamField body=\"allowed_path_prefixes\" type=\"Sequence[str] | None\">\n    Optional list of allowed path prefixes. If specified, only paths starting with these prefixes are allowed.\n  </ParamField>\n\n  **@\\[`FilesystemClaudeTextEditorMiddleware`] (filesystem-based)**\n\n  <ParamField body=\"root_path\" type=\"str\" required>\n    Root directory for file operations\n  </ParamField>\n\n  <ParamField body=\"allowed_prefixes\" type=\"list[str] | None\">\n    Optional list of allowed virtual path prefixes (default: `[\"/\"]`)\n  </ParamField>\n\n  <ParamField body=\"max_file_size_mb\" type=\"int\" default=\"10\">\n    Maximum file size in MB\n  </ParamField>\n</Accordion>\n\n<Accordion title=\"Full example\">\n  Claude's text editor tool supports the following commands:\n\n  * `view` - View file contents or list directory\n  * `create` - Create a new file\n  * `str_replace` - Replace string in file\n  * `insert` - Insert text at line number\n  * `delete` - Delete a file\n  * `rename` - Rename/move a file",
+      "language": "unknown"
+    },
+    {
+      "code": "</Accordion>\n\n#### Memory\n\nProvide Claude's memory tool (`memory_20250818`) for persistent agent memory across conversation turns. The memory middleware is useful for the following:\n\n* Long-running agent conversations\n* Maintaining context across interruptions\n* Task progress tracking\n* Persistent agent state management\n\n<Info>\n  Claude's memory tool uses a `/memories` directory and automatically injects a system prompt encouraging the agent to check and update memory.\n</Info>\n\n**API reference:** @\\[`StateClaudeMemoryMiddleware`], @\\[`FilesystemClaudeMemoryMiddleware`]",
+      "language": "unknown"
+    }
+  ],
+  "headings": [],
+  "url": "llms-txt#state-based-(files-in-langgraph-state)",
+  "links": []
+}

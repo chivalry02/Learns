@@ -1,0 +1,21 @@
+{
+  "title": "Install LangChain",
+  "content": "Source: https://docs.langchain.com/oss/python/langchain/install\n\nTo install the LangChain package:\n\nLangChain provides integrations to hundreds of LLMs and thousands of other integrations. These live in independent provider packages. For example:\n\n<Tip>\n  See the [Integrations tab](/oss/python/integrations/providers/overview) for a full list of available integrations.\n</Tip>\n\n<Callout icon=\"pen-to-square\" iconType=\"regular\">\n  [Edit the source of this page on GitHub.](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/install.mdx)\n</Callout>\n\n<Tip icon=\"terminal\" iconType=\"regular\">\n  [Connect these docs programmatically](/use-these-docs) to Claude, VSCode, and more via MCP for real-time answers.\n</Tip>",
+  "code_samples": [
+    {
+      "code": "",
+      "language": "unknown"
+    },
+    {
+      "code": "</CodeGroup>\n\nLangChain provides integrations to hundreds of LLMs and thousands of other integrations. These live in independent provider packages. For example:\n\n<CodeGroup>",
+      "language": "unknown"
+    },
+    {
+      "code": "",
+      "language": "unknown"
+    }
+  ],
+  "headings": [],
+  "url": "llms-txt#install-langchain",
+  "links": []
+}

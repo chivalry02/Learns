@@ -1,0 +1,8 @@
+{
+  "title": "LangSmith ingests JSON format events",
+  "content": "export OTEL_EXPORTER_OTLP_LOGS_PROTOCOL=http/json",
+  "code_samples": [],
+  "headings": [],
+  "url": "llms-txt#langsmith-ingests-json-format-events",
+  "links": []
+}

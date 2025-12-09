@@ -1,0 +1,8 @@
+{
+  "title": "Proactive Approach (recommended)",
+  "content": "def agent_with_monitoring(state: dict, config: RunnableConfig) -> dict:\n    \"\"\"Proactively monitor and handle recursion within the graph\"\"\"\n    current_step = config[\"metadata\"][\"langgraph_step\"]\n    recursion_limit = config[\"recursion_limit\"]\n\n# Early detection - route to internal handling\n    if current_step >= recursion_limit - 2:  # 2 steps before limit\n        return {\n            **state,\n            \"status\": \"recursion_limit_approaching\",\n            \"final_answer\": \"Reached iteration limit, returning partial result\"\n        }\n\n# Normal processing\n    return {\"messages\": state[\"messages\"] + [f\"Step {current_step}\"]}",
+  "code_samples": [],
+  "headings": [],
+  "url": "llms-txt#proactive-approach-(recommended)",
+  "links": []
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Build graph",
+  "content": "graph = StateGraph(dict)\ngraph.add_node(\"reasoning\", reasoning_node)\ngraph.add_node(\"fallback\", fallback_node)\ngraph.add_conditional_edges(\"reasoning\", route_based_on_state)\ngraph.add_edge(\"fallback\", END)\ngraph.set_entry_point(\"reasoning\")\n\napp = graph.compile()\npython  theme={null}\nfrom langchain_core.runnables import RunnableConfig\nfrom langgraph.graph import StateGraph, END\nfrom langgraph.errors import GraphRecursionError",
+  "code_samples": [
+    {
+      "code": "#### Proactive vs reactive approaches\n\nThere are two main approaches to handling recursion limits: proactive (monitoring within the graph) and reactive (catching errors externally).",
+      "language": "unknown"
+    }
+  ],
+  "headings": [],
+  "url": "llms-txt#build-graph",
+  "links": []
+}

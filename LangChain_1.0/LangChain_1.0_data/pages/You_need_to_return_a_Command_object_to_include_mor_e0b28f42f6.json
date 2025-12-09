@@ -1,0 +1,24 @@
+{
+  "title": "You need to return a `Command` object to include more than just a final tool call",
+  "content": ") -> Command:\n    result = subagent1.invoke({\n        \"messages\": [{\"role\": \"user\", \"content\": query}]\n    })\n    return Command(update={\n        # This is the example state key we are passing back\n        \"example_state_key\": result[\"example_state_key\"],\n        \"messages\": [\n            ToolMessage(\n                content=result[\"messages\"][-1].content,\n                # We need to include the tool call id so it matches up with the right tool call\n                tool_call_id=tool_call_id\n            )\n        ]\n    })\nmermaid  theme={null}\ngraph LR\n    A[User] --> B[Agent A]\n    B --> C[Agent B]\n    C --> A\n```\n\n### Implementation (Coming soon)\n\n<Callout icon=\"pen-to-square\" iconType=\"regular\">\n  [Edit the source of this page on GitHub.](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/multi-agent.mdx)\n</Callout>\n\n<Tip icon=\"terminal\" iconType=\"regular\">\n  [Connect these docs programmatically](/use-these-docs) to Claude, VSCode, and more via MCP for real-time answers.\n</Tip>",
+  "code_samples": [
+    {
+      "code": "## Handoffs\n\nIn **handoffs**, agents can directly pass control to each other. The “active” agent changes, and the user interacts with whichever agent currently has control.\n\nFlow:\n\n1. The **current agent** decides it needs help from another agent.\n2. It passes control (and state) to the **next agent**.\n3. The **new agent** interacts directly with the user until it decides to hand off again or finish.",
+      "language": "unknown"
+    }
+  ],
+  "headings": [
+    {
+      "level": "h2",
+      "text": "Handoffs",
+      "id": "handoffs"
+    },
+    {
+      "level": "h3",
+      "text": "Implementation (Coming soon)",
+      "id": "implementation-(coming-soon)"
+    }
+  ],
+  "url": "llms-txt#you-need-to-return-a-`command`-object-to-include-more-than-just-a-final-tool-call",
+  "links": []
+}

@@ -1,0 +1,8 @@
+{
+  "title": "You can access the store directly to get the value",
+  "content": "store.get((\"users\",), \"user_123\").value\n```\n\n<Callout icon=\"pen-to-square\" iconType=\"regular\">\n  [Edit the source of this page on GitHub.](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/long-term-memory.mdx)\n</Callout>\n\n<Tip icon=\"terminal\" iconType=\"regular\">\n  [Connect these docs programmatically](/use-these-docs) to Claude, VSCode, and more via MCP for real-time answers.\n</Tip>",
+  "code_samples": [],
+  "headings": [],
+  "url": "llms-txt#you-can-access-the-store-directly-to-get-the-value",
+  "links": []
+}

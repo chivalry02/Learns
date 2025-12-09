@@ -1,0 +1,8 @@
+{
+  "title": "We need to pass the `tool_call_id` to the sub agent so it can use it to respond with the tool call result",
+  "content": "def call_subagent1(\n    query: str,\n    tool_call_id: Annotated[str, InjectedToolCallId],",
+  "code_samples": [],
+  "headings": [],
+  "url": "llms-txt#we-need-to-pass-the-`tool_call_id`-to-the-sub-agent-so-it-can-use-it-to-respond-with-the-tool-call-result",
+  "links": []
+}

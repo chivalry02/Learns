@@ -1,0 +1,37 @@
+{
+  "title": "Customize Deep Agents",
+  "content": "Source: https://docs.langchain.com/oss/python/deepagents/customization\n\nLearn how to customize deep agents with system prompts, tools, subagents, and more\n\nBy default, `deepagents` uses `\"claude-sonnet-4-5-20250929\"`. You can customize this by passing any [LangChain model object](https://python.langchain.com/docs/integrations/chat/).\n\nDeep agents come with a built-in system prompt inspired by Claude Code's system prompt. The default system prompt contains detailed instructions for using the built-in planning tool, file system tools, and subagents.\n\nEach deep agent tailored to a use case should include a custom system prompt specific to that use case.\n\nJust like tool-calling agents, a deep agent gets a set of top level tools that it has access to.\n\nIn addition to any tools that you provide, deep agents also get access to a number of default tools:\n\n* `write_todos` – Update the agent's to-do list\n* `ls` – List all files in the agent's filesystem\n* `read_file` – Read a file from the agent's filesystem\n* `write_file` – Write a new file in the agent's filesystem\n* `edit_file` – Edit an existing file in the agent's filesystem\n* `task` – Spawn a subagent to handle a specific task\n\n<Callout icon=\"pen-to-square\" iconType=\"regular\">\n  [Edit the source of this page on GitHub.](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/customization.mdx)\n</Callout>\n\n<Tip icon=\"terminal\" iconType=\"regular\">\n  [Connect these docs programmatically](/use-these-docs) to Claude, VSCode, and more via MCP for real-time answers.\n</Tip>",
+  "code_samples": [
+    {
+      "code": "## Model\n\nBy default, `deepagents` uses `\"claude-sonnet-4-5-20250929\"`. You can customize this by passing any [LangChain model object](https://python.langchain.com/docs/integrations/chat/).",
+      "language": "unknown"
+    },
+    {
+      "code": "## System prompt\n\nDeep agents come with a built-in system prompt inspired by Claude Code's system prompt. The default system prompt contains detailed instructions for using the built-in planning tool, file system tools, and subagents.\n\nEach deep agent tailored to a use case should include a custom system prompt specific to that use case.",
+      "language": "unknown"
+    },
+    {
+      "code": "## Tools\n\nJust like tool-calling agents, a deep agent gets a set of top level tools that it has access to.",
+      "language": "unknown"
+    }
+  ],
+  "headings": [
+    {
+      "level": "h2",
+      "text": "Model",
+      "id": "model"
+    },
+    {
+      "level": "h2",
+      "text": "System prompt",
+      "id": "system-prompt"
+    },
+    {
+      "level": "h2",
+      "text": "Tools",
+      "id": "tools"
+    }
+  ],
+  "url": "llms-txt#customize-deep-agents",
+  "links": []
+}

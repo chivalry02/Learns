@@ -1,0 +1,32 @@
+{
+  "title": "Groq",
+  "content": "Source: https://docs.langchain.com/oss/python/integrations/providers/groq\n\n<Warning>\n  This page makes reference to [Groq](https://console.groq.com/docs/overview), an AI hardware and software company. For information on how to use Grok models (provided by [xAI](https://docs.x.ai/docs/overview)), see the [xAI provider page](/oss/python/integrations/providers/xai).\n</Warning>\n\n> [Groq](https://groq.com) developed the world's first Language Processing Unit™, or `LPU`.\n> The `Groq LPU` has a deterministic, single core streaming architecture that sets the standard\n> for GenAI inference speed with predictable and repeatable performance for any given workload.\n>\n> Beyond the architecture, `Groq` software is designed to empower developers like you with\n> the tools you need to create innovative, powerful AI applications.\n>\n> With Groq as your engine, you can:\n>\n> * Achieve uncompromised low latency and performance for real-time AI and HPC inferences\n> * Know the exact performance and compute time for any given workload\n> * Take advantage of our cutting-edge technology to stay ahead of the competition\n\n## Installation and Setup\n\nInstall the integration package:\n\nRequest an [API key](https://console.groq.com/login?utm_source=langchain\\&utm_content=provider_page) and set it as an environment variable:\n\nSee a [usage example](/oss/python/integrations/chat/groq).\n\n<Callout icon=\"pen-to-square\" iconType=\"regular\">\n  [Edit the source of this page on GitHub.](https://github.com/langchain-ai/docs/edit/main/src/oss/python/integrations/providers/groq.mdx)\n</Callout>\n\n<Tip icon=\"terminal\" iconType=\"regular\">\n  [Connect these docs programmatically](/use-these-docs) to Claude, VSCode, and more via MCP for real-time answers.\n</Tip>",
+  "code_samples": [
+    {
+      "code": "",
+      "language": "unknown"
+    },
+    {
+      "code": "</CodeGroup>\n\nRequest an [API key](https://console.groq.com/login?utm_source=langchain\\&utm_content=provider_page) and set it as an environment variable:",
+      "language": "unknown"
+    },
+    {
+      "code": "## Chat models\n\nSee a [usage example](/oss/python/integrations/chat/groq).",
+      "language": "unknown"
+    }
+  ],
+  "headings": [
+    {
+      "level": "h2",
+      "text": "Installation and Setup",
+      "id": "installation-and-setup"
+    },
+    {
+      "level": "h2",
+      "text": "Chat models",
+      "id": "chat-models"
+    }
+  ],
+  "url": "llms-txt#groq",
+  "links": []
+}

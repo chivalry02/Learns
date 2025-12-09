@@ -1,0 +1,14 @@
+{
+  "title": "Trace Claude Code",
+  "content": "Source: https://docs.langchain.com/langsmith/trace-claude-code\n\n[Claude Code](https://docs.claude.com/en/docs/claude-code/overview) is one of the most impressive and useful AI coding tools to date. Claude code emits events for monitoring and observability. LangSmith can collect and display these events to give you a full detailed log on what Claude Code does under the hood.\n\nYou can integrate LangSmith tracing with Claude Code by setting the following environment variables in the environment in which you run Claude Code.\n\n```bash  theme={null}",
+  "code_samples": [],
+  "headings": [
+    {
+      "level": "h2",
+      "text": "Quick Start",
+      "id": "quick-start"
+    }
+  ],
+  "url": "llms-txt#trace-claude-code",
+  "links": []
+}

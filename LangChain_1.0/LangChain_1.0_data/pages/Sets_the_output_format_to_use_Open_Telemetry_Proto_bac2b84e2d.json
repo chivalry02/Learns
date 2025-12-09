@@ -1,0 +1,8 @@
+{
+  "title": "Sets the output format to use Open Telemetry Protocol",
+  "content": "export OTEL_LOGS_EXPORTER=otlp",
+  "code_samples": [],
+  "headings": [],
+  "url": "llms-txt#sets-the-output-format-to-use-open-telemetry-protocol",
+  "links": []
+}

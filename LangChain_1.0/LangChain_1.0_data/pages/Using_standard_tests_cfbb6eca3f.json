@@ -1,0 +1,8 @@
+{
+  "title": "Using standard tests",
+  "content": "Source: https://docs.langchain.com/oss/python/contributing/standard-tests-langgraph\n\n**Standard tests ensure your integration works as expected.**\n\nWhen creating either a custom class for yourself or to publish in a LangGraph integration, it is important to add standard tests to ensure it works as expected. This guide will show you how to add standard tests to each integration type.\n\n<Callout icon=\"pen-to-square\" iconType=\"regular\">\n  [Edit the source of this page on GitHub.](https://github.com/langchain-ai/docs/edit/main/src/oss/contributing/standard-tests-langgraph.mdx)\n</Callout>\n\n<Tip icon=\"terminal\" iconType=\"regular\">\n  [Connect these docs programmatically](/use-these-docs) to Claude, VSCode, and more via MCP for real-time answers.\n</Tip>",
+  "code_samples": [],
+  "headings": [],
+  "url": "llms-txt#using-standard-tests",
+  "links": []
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Build the graph",
+  "content": "builder = StateGraph(MessagesState)\nbuilder.add_node(\"autogen\", call_autogen_agent)\nbuilder.add_edge(START, \"autogen\")",
+  "code_samples": [],
+  "headings": [],
+  "url": "llms-txt#build-the-graph",
+  "links": []
+}

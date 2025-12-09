@@ -1,0 +1,68 @@
+{
+  "title": "Model Context Protocol (MCP)",
+  "content": "Source: https://docs.langchain.com/oss/python/langchain/mcp\n\n[Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) is an open protocol that standardizes how applications provide tools and context to LLMs. LangChain agents can use tools defined on MCP servers using the [`langchain-mcp-adapters`](https://github.com/langchain-ai/langchain-mcp-adapters) library.\n\nInstall the `langchain-mcp-adapters` library to use MCP tools in LangGraph:\n\nMCP supports different transport mechanisms for client-server communication:\n\n* **stdio** – Client launches server as a subprocess and communicates via standard input/output. Best for local tools and simple setups.\n* **Streamable HTTP** – Server runs as an independent process handling HTTP requests. Supports remote connections and multiple clients.\n* **Server-Sent Events (SSE)** – a variant of streamable HTTP optimized for real-time streaming communication.\n\n`langchain-mcp-adapters` enables agents to use tools defined across one or more MCP server.\n\n<Note>\n  `MultiServerMCPClient` is **stateless by default**. Each tool invocation creates a fresh MCP `ClientSession`, executes the tool, and then cleans up.\n</Note>\n\n## Custom MCP servers\n\nTo create your own MCP servers, you can use the `mcp` library. This library provides a simple way to define [tools](https://modelcontextprotocol.io/docs/learn/server-concepts#tools-ai-actions) and run them as servers.\n\nUse the following reference implementations to test your agent with MCP tool servers.\n\n## Stateful tool usage\n\nFor stateful servers that maintain context between tool calls, use `client.session()` to create a persistent `ClientSession`.\n\n## Additional resources\n\n* [MCP documentation](https://modelcontextprotocol.io/introduction)\n* [MCP Transport documentation](https://modelcontextprotocol.io/docs/concepts/transports)\n* [`langchain-mcp-adapters`](https://github.com/langchain-ai/langchain-mcp-adapters)\n\n<Callout icon=\"pen-to-square\" iconType=\"regular\">\n  [Edit the source of this page on GitHub.](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/mcp.mdx)\n</Callout>\n\n<Tip icon=\"terminal\" iconType=\"regular\">\n  [Connect these docs programmatically](/use-these-docs) to Claude, VSCode, and more via MCP for real-time answers.\n</Tip>",
+  "code_samples": [
+    {
+      "code": "",
+      "language": "unknown"
+    },
+    {
+      "code": "</CodeGroup>\n\n## Transport types\n\nMCP supports different transport mechanisms for client-server communication:\n\n* **stdio** – Client launches server as a subprocess and communicates via standard input/output. Best for local tools and simple setups.\n* **Streamable HTTP** – Server runs as an independent process handling HTTP requests. Supports remote connections and multiple clients.\n* **Server-Sent Events (SSE)** – a variant of streamable HTTP optimized for real-time streaming communication.\n\n## Use MCP tools\n\n`langchain-mcp-adapters` enables agents to use tools defined across one or more MCP server.",
+      "language": "unknown"
+    },
+    {
+      "code": "<Note>\n  `MultiServerMCPClient` is **stateless by default**. Each tool invocation creates a fresh MCP `ClientSession`, executes the tool, and then cleans up.\n</Note>\n\n## Custom MCP servers\n\nTo create your own MCP servers, you can use the `mcp` library. This library provides a simple way to define [tools](https://modelcontextprotocol.io/docs/learn/server-concepts#tools-ai-actions) and run them as servers.\n\n<CodeGroup>",
+      "language": "unknown"
+    },
+    {
+      "code": "",
+      "language": "unknown"
+    },
+    {
+      "code": "</CodeGroup>\n\nUse the following reference implementations to test your agent with MCP tool servers.",
+      "language": "unknown"
+    },
+    {
+      "code": "",
+      "language": "unknown"
+    },
+    {
+      "code": "## Stateful tool usage\n\nFor stateful servers that maintain context between tool calls, use `client.session()` to create a persistent `ClientSession`.",
+      "language": "unknown"
+    }
+  ],
+  "headings": [
+    {
+      "level": "h2",
+      "text": "Install",
+      "id": "install"
+    },
+    {
+      "level": "h2",
+      "text": "Transport types",
+      "id": "transport-types"
+    },
+    {
+      "level": "h2",
+      "text": "Use MCP tools",
+      "id": "use-mcp-tools"
+    },
+    {
+      "level": "h2",
+      "text": "Custom MCP servers",
+      "id": "custom-mcp-servers"
+    },
+    {
+      "level": "h2",
+      "text": "Stateful tool usage",
+      "id": "stateful-tool-usage"
+    },
+    {
+      "level": "h2",
+      "text": "Additional resources",
+      "id": "additional-resources"
+    }
+  ],
+  "url": "llms-txt#model-context-protocol-(mcp)",
+  "links": []
+}

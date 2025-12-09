@@ -1,0 +1,175 @@
+你好！欢迎来到**第五阶段：异常处理与最佳实践**。
+
+这是我们《Python `httpx` 全攻略》的最后一站，也是区分“写出能跑的代码”与“写出工业级代码”的分水岭。网络环境是不可靠的，DNS 会劫持、网线会被挖断、服务器会宕机。
+
+在本阶段，我们将学习如何优雅地处理这些“意料之外”的错误，并总结一套经得起生产环境考验的**最佳实践**原则。
+
+---
+
+# 第五阶段：异常处理与最佳实践
+
+**阶段目标**：
+1.  **防御性编程**：构建完善的 `try...except` 捕获机制，不再让程序因网络波动而崩溃。
+2.  **避坑指南**：掌握 Client 的生命周期管理、单例模式以及资源控制。
+3.  **毕业设计**：具备独立开发高质量网络组件的能力。
+
+---
+
+## 5.1 异常体系详解
+
+`httpx` 的异常体系设计得非常清晰，遵循面向对象的继承关系。了解这个层级结构，有助于我们决定是捕获“所有错误”还是“特定错误”。
+
+### 5.1.1 异常层级树
+所有的 `httpx` 异常都继承自 `httpx.HTTPError`。主要的两个分支是：
+
+1.  **`httpx.RequestError` (网络层错误)**
+    *   **含义**：请求根本**没有**发出去，或者发出去后**没收到**响应。
+    *   **场景**：断网、DNS 解析失败、连接超时、SSL 证书验证失败。
+    *   **常见子类**：`ConnectError`, `ReadTimeout`, `ConnectTimeout`.
+
+2.  **`httpx.HTTPStatusError` (协议层错误)**
+    *   **含义**：请求成功发送，服务器也响应了，但返回的状态码是 **4xx** 或 **5xx**。
+    *   **注意**：`httpx` 默认**不会**因为状态码是 404 就报错，必须显式调用 `response.raise_for_status()` 才会触发此类异常。
+
+### 5.1.2 代码实战：全方位的错误捕获
+编写一个健壮的请求函数，它能区分“网络崩了”和“资源不存在”。
+
+```python
+import httpx
+import sys
+
+def reliable_request(url):
+    try:
+        # 1. 设置超时，避免无限等待
+        with httpx.Client(timeout=5.0) as client:
+            response = client.get(url)
+            
+            # 2. 关键：主动检查状态码
+            # 如果是 200 OK，这行代码什么都不做
+            # 如果是 4xx/5xx，这行代码抛出 HTTPStatusError
+            response.raise_for_status()
+            
+            print(f"请求成功！数据长度: {len(response.text)}")
+            return response.json()
+
+    except httpx.RequestError as exc:
+        # 捕获网络层错误（如 DNS 失败、连接超时）
+        # exc.request 包含了原始的请求信息
+        print(f"[网络错误] 无法连接到 {exc.request.url}。原因: {exc}")
+        
+    except httpx.HTTPStatusError as exc:
+        # 捕获协议层错误（如 404 Not Found, 500 Server Error）
+        # exc.response 包含了服务器的响应信息
+        print(f"[服务器错误] URL: {exc.request.url} 返回状态码: {exc.response.status_code}")
+        # 可以在这里做针对性处理，比如 401 就去刷新 Token，429 就休眠重试
+        
+    except httpx.HTTPError as exc:
+        # 兜底捕获：捕获所有 httpx 相关的其他错误
+        print(f"[未知错误] 发生了 httpx 异常: {exc}")
+
+# === 测试场景 ===
+print("--- 测试 1: 正常请求 ---")
+reliable_request("https://httpbin.org/json")
+
+print("\n--- 测试 2: 404 错误 ---")
+reliable_request("https://httpbin.org/status/404")
+
+print("\n--- 测试 3: 断网/域名错误 ---")
+reliable_request("https://this-domain-does-not-exist.com")
+```
+
+### 5.1.3 常见的具体异常对照表
+| 异常类 | 触发场景 | 处理建议 |
+| :--- | :--- | :--- |
+| `httpx.ConnectTimeout` | 握手阶段超时 | 检查网络或增加 connect 超时时间 |
+| `httpx.ReadTimeout` | 服务器处理太慢 | 增加 read 超时时间或优化服务端 |
+| `httpx.ConnectError` | 连接被拒绝/域名不存在 | 检查 URL 是否正确，服务器是否启动 |
+| `httpx.TooManyRedirects` | 重定向次数过多 | 检查 URL 是否陷入死循环，或增大限制 |
+
+---
+
+## 5.2 最佳实践总结
+
+掌握了 API 只是第一步，如何正确地使用它们才是高手的体现。以下是使用 `httpx` 的四大黄金法则。
+
+### 5.2.1 法则一：始终使用 Client (会话复用)
+**错误做法**：在循环中频繁调用顶级 API。
+```python
+# ❌ 性能极差：每次都新建连接
+for url in urls:
+    httpx.get(url) 
+```
+
+**正确做法**：使用 Context Manager 复用连接。
+```python
+# ✅ 性能优异：复用连接池
+with httpx.Client() as client:
+    for url in urls:
+        client.get(url)
+```
+
+### 5.2.2 法则二：异步应用中的单例模式
+在 FastAPI、Sanic 等异步 Web 框架中，**严禁**在每个请求处理函数中创建 `AsyncClient`。
+`AsyncClient` 内部维护着连接池，创建和销毁它的开销很大。应该在应用启动时创建一个**全局单例**。
+
+**FastAPI 示例：**
+```python
+from fastapi import FastAPI
+import httpx
+from contextlib import asynccontextmanager
+
+# 定义全局变量
+http_client: httpx.AsyncClient = None
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # --- 启动时 ---
+    global http_client
+    # 初始化单例，设置合理的连接池大小
+    limits = httpx.Limits(max_keepalive_connections=10, max_connections=20)
+    http_client = httpx.AsyncClient(limits=limits)
+    print("全局 Client 已创建")
+    
+    yield # 应用运行中...
+    
+    # --- 关闭时 ---
+    await http_client.aclose()
+    print("全局 Client 已关闭")
+
+app = FastAPI(lifespan=lifespan)
+
+@app.get("/")
+async def call_external_api():
+    # 直接使用全局单例
+    resp = await http_client.get("https://example.com")
+    return {"status": resp.status_code}
+```
+
+### 5.2.3 法则三：显式设置超时
+`httpx` 默认超时是 5 秒，这在某些场景下可能过短（下载大文件），在某些场景下又过长（高频微服务调用）。
+**永远不要依赖默认值**，根据业务场景显式定义。
+
+```python
+# 推荐：分层设置超时
+# 连接超时要短（连不上就快点报错）
+# 读取超时可以稍长
+timeout = httpx.Timeout(connect=2.0, read=10.0, write=5.0, pool=2.0)
+client = httpx.Client(timeout=timeout)
+```
+
+### 5.2.4 法则四：内存安全（流式处理）
+任何涉及文件下载、代理转发的场景，必须假设响应体可能无限大。
+**不要使用 `response.content` 加载大文件**，始终使用 `client.stream()` 配合 `iter_bytes()`。
+
+---
+
+## 结语：你的进阶之路
+
+恭喜你！到这里，你已经完成了《Python `httpx` 全攻略》的所有课程。从最基本的 GET 请求，到高性能的异步并发，再到深入底层的 Transport 和异常控制，你已经具备了成为 Python 网络编程专家的核心技能。
+
+**毕业设计挑战**：
+为了巩固所学，建议尝试以下项目之一：
+1.  **异步图片爬虫**：输入一个关键词，使用 `httpx.AsyncClient` 并发下载 100 张图片，并使用流式写入硬盘，同时处理 404 和超时错误。
+2.  **API SDK 封装**：为你常用的一个公共 API（如 GitHub、OpenAI）封装一个 Python SDK，支持同步/异步双模式，并包含完善的异常处理和单元测试（使用 `RESPX`）。
+
+愿你的代码永远健壮，请求永远 200 OK！

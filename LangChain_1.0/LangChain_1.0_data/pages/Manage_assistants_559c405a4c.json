@@ -1,0 +1,130 @@
+{
+  "title": "Manage assistants",
+  "content": "Source: https://docs.langchain.com/langsmith/configuration-cloud\n\nIn this guide we will show how to create, configure, and manage an [assistant](/langsmith/assistants).\n\nFirst, as a brief refresher on the concept of context, consider the following simple `call_model` node and context schema.\nObserve that this node tries to read and use the `model_name` as defined by the `context` object's `model_name` field.\n\n<Tabs>\n  <Tab title=\"Python\">\n    \n  </Tab>\n\n<Tab title=\"Javascript\">\n    \n  </Tab>\n</Tabs>\n\nFor more information on configurations, [see here](/langsmith/configuration-cloud#configuration).\n\n## Create an assistant\n\nTo create an assistant, use the [LangGraph SDK](/langsmith/sdk) `create` method. See the [Python](https://reference.langchain.com/python/langsmith/deployment/sdk/#langgraph_sdk.client.AssistantsClient.create) and [JS](https://reference.langchain.com/javascript/classes/_langchain_langgraph-sdk.client.AssistantsClient.html#create) SDK reference docs for more information.\n\nThis example uses the same context schema as above, and creates an assistant with `model_name` set to `openai`.\n\n<Tabs>\n  <Tab title=\"Python\">\n    \n  </Tab>\n\n<Tab title=\"Javascript\">\n    \n  </Tab>\n\n<Tab title=\"CURL\">\n    \n  </Tab>\n</Tabs>\n\nYou can also create assistants from the LangSmith UI.\n\nInside your deployment, select the \"Assistants\" tab. This will load a table of all of the assistants in your deployment, across all graphs.\n\nTo create a new assistant, select the \"+ New assistant\" button. This will open a form where you can specify the graph this assistant is for, as well as provide a name, description, and the desired configuration for the assistant based on the configuration schema for that graph.\n\nTo confirm, click \"Create assistant\". This will take you to [Studio](/langsmith/studio) where you can test the assistant. If you go back to the \"Assistants\" tab in the deployment, you will see the newly created assistant in the table.\n\nWe have now created an assistant called \"Open AI Assistant\" that has `model_name` defined as `openai`. We can now use this assistant with this configuration:\n\n<Tabs>\n  <Tab title=\"Python\">\n    \n  </Tab>\n\n<Tab title=\"Javascript\">\n    \n  </Tab>\n\n<Tab title=\"CURL\">\n    \n  </Tab>\n</Tabs>\n\nInside your deployment, select the \"Assistants\" tab. For the assistant you would like to use, click the **Studio** button. This will open Studio with the selected assistant. When you submit an input (either in Graph or Chat mode), the selected assistant and its configuration will be used.\n\n## Create a new version for your assistant\n\nTo edit the assistant, use the `update` method. This will create a new version of the assistant with the provided edits. See the [Python](https://reference.langchain.com/python/langsmith/deployment/sdk/#langgraph_sdk.client.AssistantsClient.update) and [JS](https://reference.langchain.com/javascript/classes/_langchain_langgraph-sdk.client.AssistantsClient.html#update) SDK reference docs for more information.\n\n<Note>\n  **Note**\n  You must pass in the ENTIRE context (and metadata if you are using it). The update endpoint creates new versions completely from scratch and does not rely on previous versions.\n</Note>\n\nFor example, to update your assistant's system prompt:\n\n<Tabs>\n  <Tab title=\"Python\">\n    \n  </Tab>\n\n<Tab title=\"Javascript\">\n    \n  </Tab>\n\n<Tab title=\"CURL\">\n    \n  </Tab>\n</Tabs>\n\nThis will create a new version of the assistant with the updated parameters and set this as the active version of your assistant. If you now run your graph and pass in this assistant id, it will use this latest version.\n\nYou can also edit assistants from the LangSmith UI.\n\nInside your deployment, select the \"Assistants\" tab. This will load a table of all of the assistants in your deployment, across all graphs.\n\nTo edit an existing assistant, select the \"Edit\" button for the specified assistant. This will open a form where you can edit the assistant's name, description, and configuration.\n\nAdditionally, if using Studio, you can edit the assistants and create new versions via the \"Manage Assistants\" button.\n\n## Use a previous assistant version\n\nYou can also change the active version of your assistant. To do so, use the `setLatest` method.\n\nIn the example above, to rollback to the first version of the assistant:\n\n<Tabs>\n  <Tab title=\"Python\">\n    \n  </Tab>\n\n<Tab title=\"Javascript\">\n    \n  </Tab>\n\n<Tab title=\"CURL\">\n    \n  </Tab>\n</Tabs>\n\nIf you now run your graph and pass in this assistant id, it will use the first version of the assistant.\n\nIf using Studio, to set the active version of your assistant, click the \"Manage Assistants\" button and locate the assistant you would like to use. Select the assistant and the version, and then click the \"Active\" toggle. This will update the assistant to make the selected version active.\n\n<Warning>\n  **Deleting Assistants**\n  Deleting as assistant will delete ALL of its versions. There is currently no way to delete a single version, but by pointing your assistant to the correct version you can skip any versions that you don't wish to use.\n</Warning>\n\n<Callout icon=\"pen-to-square\" iconType=\"regular\">\n  [Edit the source of this page on GitHub.](https://github.com/langchain-ai/docs/edit/main/src/langsmith/configuration-cloud.mdx)\n</Callout>\n\n<Tip icon=\"terminal\" iconType=\"regular\">\n  [Connect these docs programmatically](/use-these-docs) to Claude, VSCode, and more via MCP for real-time answers.\n</Tip>",
+  "code_samples": [
+    {
+      "code": "</Tab>\n\n  <Tab title=\"Javascript\">",
+      "language": "unknown"
+    },
+    {
+      "code": "</Tab>\n</Tabs>\n\nFor more information on configurations, [see here](/langsmith/configuration-cloud#configuration).\n\n## Create an assistant\n\n### LangGraph SDK\n\nTo create an assistant, use the [LangGraph SDK](/langsmith/sdk) `create` method. See the [Python](https://reference.langchain.com/python/langsmith/deployment/sdk/#langgraph_sdk.client.AssistantsClient.create) and [JS](https://reference.langchain.com/javascript/classes/_langchain_langgraph-sdk.client.AssistantsClient.html#create) SDK reference docs for more information.\n\nThis example uses the same context schema as above, and creates an assistant with `model_name` set to `openai`.\n\n<Tabs>\n  <Tab title=\"Python\">",
+      "language": "unknown"
+    },
+    {
+      "code": "</Tab>\n\n  <Tab title=\"Javascript\">",
+      "language": "unknown"
+    },
+    {
+      "code": "</Tab>\n\n  <Tab title=\"CURL\">",
+      "language": "unknown"
+    },
+    {
+      "code": "</Tab>\n</Tabs>\n\nOutput:",
+      "language": "unknown"
+    },
+    {
+      "code": "### LangSmith UI\n\nYou can also create assistants from the LangSmith UI.\n\nInside your deployment, select the \"Assistants\" tab. This will load a table of all of the assistants in your deployment, across all graphs.\n\nTo create a new assistant, select the \"+ New assistant\" button. This will open a form where you can specify the graph this assistant is for, as well as provide a name, description, and the desired configuration for the assistant based on the configuration schema for that graph.\n\nTo confirm, click \"Create assistant\". This will take you to [Studio](/langsmith/studio) where you can test the assistant. If you go back to the \"Assistants\" tab in the deployment, you will see the newly created assistant in the table.\n\n## Use an assistant\n\n### LangGraph SDK\n\nWe have now created an assistant called \"Open AI Assistant\" that has `model_name` defined as `openai`. We can now use this assistant with this configuration:\n\n<Tabs>\n  <Tab title=\"Python\">",
+      "language": "unknown"
+    },
+    {
+      "code": "</Tab>\n\n  <Tab title=\"Javascript\">",
+      "language": "unknown"
+    },
+    {
+      "code": "</Tab>\n\n  <Tab title=\"CURL\">",
+      "language": "unknown"
+    },
+    {
+      "code": "</Tab>\n</Tabs>\n\nOutput:",
+      "language": "unknown"
+    },
+    {
+      "code": "### LangSmith UI\n\nInside your deployment, select the \"Assistants\" tab. For the assistant you would like to use, click the **Studio** button. This will open Studio with the selected assistant. When you submit an input (either in Graph or Chat mode), the selected assistant and its configuration will be used.\n\n## Create a new version for your assistant\n\n### LangGraph SDK\n\nTo edit the assistant, use the `update` method. This will create a new version of the assistant with the provided edits. See the [Python](https://reference.langchain.com/python/langsmith/deployment/sdk/#langgraph_sdk.client.AssistantsClient.update) and [JS](https://reference.langchain.com/javascript/classes/_langchain_langgraph-sdk.client.AssistantsClient.html#update) SDK reference docs for more information.\n\n<Note>\n  **Note**\n  You must pass in the ENTIRE context (and metadata if you are using it). The update endpoint creates new versions completely from scratch and does not rely on previous versions.\n</Note>\n\nFor example, to update your assistant's system prompt:\n\n<Tabs>\n  <Tab title=\"Python\">",
+      "language": "unknown"
+    },
+    {
+      "code": "</Tab>\n\n  <Tab title=\"Javascript\">",
+      "language": "unknown"
+    },
+    {
+      "code": "</Tab>\n\n  <Tab title=\"CURL\">",
+      "language": "unknown"
+    },
+    {
+      "code": "</Tab>\n</Tabs>\n\nThis will create a new version of the assistant with the updated parameters and set this as the active version of your assistant. If you now run your graph and pass in this assistant id, it will use this latest version.\n\n### LangSmith UI\n\nYou can also edit assistants from the LangSmith UI.\n\nInside your deployment, select the \"Assistants\" tab. This will load a table of all of the assistants in your deployment, across all graphs.\n\nTo edit an existing assistant, select the \"Edit\" button for the specified assistant. This will open a form where you can edit the assistant's name, description, and configuration.\n\nAdditionally, if using Studio, you can edit the assistants and create new versions via the \"Manage Assistants\" button.\n\n## Use a previous assistant version\n\n### LangGraph SDK\n\nYou can also change the active version of your assistant. To do so, use the `setLatest` method.\n\nIn the example above, to rollback to the first version of the assistant:\n\n<Tabs>\n  <Tab title=\"Python\">",
+      "language": "unknown"
+    },
+    {
+      "code": "</Tab>\n\n  <Tab title=\"Javascript\">",
+      "language": "unknown"
+    },
+    {
+      "code": "</Tab>\n\n  <Tab title=\"CURL\">",
+      "language": "unknown"
+    }
+  ],
+  "headings": [
+    {
+      "level": "h2",
+      "text": "Create an assistant",
+      "id": "create-an-assistant"
+    },
+    {
+      "level": "h3",
+      "text": "LangGraph SDK",
+      "id": "langgraph-sdk"
+    },
+    {
+      "level": "h3",
+      "text": "LangSmith UI",
+      "id": "langsmith-ui"
+    },
+    {
+      "level": "h2",
+      "text": "Use an assistant",
+      "id": "use-an-assistant"
+    },
+    {
+      "level": "h3",
+      "text": "LangGraph SDK",
+      "id": "langgraph-sdk"
+    },
+    {
+      "level": "h3",
+      "text": "LangSmith UI",
+      "id": "langsmith-ui"
+    },
+    {
+      "level": "h2",
+      "text": "Create a new version for your assistant",
+      "id": "create-a-new-version-for-your-assistant"
+    },
+    {
+      "level": "h3",
+      "text": "LangGraph SDK",
+      "id": "langgraph-sdk"
+    },
+    {
+      "level": "h3",
+      "text": "LangSmith UI",
+      "id": "langsmith-ui"
+    },
+    {
+      "level": "h2",
+      "text": "Use a previous assistant version",
+      "id": "use-a-previous-assistant-version"
+    },
+    {
+      "level": "h3",
+      "text": "LangGraph SDK",
+      "id": "langgraph-sdk"
+    },
+    {
+      "level": "h3",
+      "text": "LangSmith UI",
+      "id": "langsmith-ui"
+    }
+  ],
+  "url": "llms-txt#manage-assistants",
+  "links": []
+}

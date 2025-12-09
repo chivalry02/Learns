@@ -1,0 +1,8 @@
+{
+  "title": "Set this to true in order to log the input user prompts",
+  "content": "export OTEL_LOG_USER_PROMPTS=1",
+  "code_samples": [],
+  "headings": [],
+  "url": "llms-txt#set-this-to-true-in-order-to-log-the-input-user-prompts",
+  "links": []
+}

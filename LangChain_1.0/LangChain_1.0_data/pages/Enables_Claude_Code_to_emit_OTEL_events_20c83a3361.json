@@ -1,0 +1,8 @@
+{
+  "title": "Enables Claude Code to emit OTEL events",
+  "content": "export CLAUDE_CODE_ENABLE_TELEMETRY=1",
+  "code_samples": [],
+  "headings": [],
+  "url": "llms-txt#enables-claude-code-to-emit-otel-events",
+  "links": []
+}

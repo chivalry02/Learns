@@ -1,0 +1,67 @@
+{
+  "title": "LangSmith Tool Server",
+  "content": "Source: https://docs.langchain.com/langsmith/agent-builder-mcp-framework\n\nThe LangSmith Tool Server is our MCP Framework that powers the tools available in the LangSmith Agent Builder. This framework enables you to build and deploy custom tools that can be integrated with your agents. It provides a standardized way to create, deploy, and manage tools with built-in authentication and authorization.\n\nThe PyPi package that defines the framework is available [here](https://pypi.org/project/langsmith-tool-server/).\n\nInstall the LangSmith Tool Server and LangChain CLI:\n\nCreate a new toolkit:\n\nThis creates a toolkit with the following structure:\n\nDefine your tools using the `@tool` decorator:\n\nYour tool server will start on `http://localhost:8000`.\n\n## Simple client example\n\nHere's a simple example that lists available tools and calls the `add` tool:\n\n## Adding OAuth authentication\n\nFor tools that need to access third-party APIs (like Google, GitHub, Slack, etc.), you can use OAuth authentication with [Agent Auth](/langsmith/agent-auth).\n\nBefore using OAuth in your tools, you'll need to configure an OAuth provider in your LangSmith workspace settings. See the [Agent Auth documentation](/langsmith/agent-auth) for setup instructions.\n\nOnce configured, specify the `auth_provider` in your tool decorator:\n\nTools with `auth_provider` must:\n\n* Have `context: Context` as the first parameter\n* Specify at least one scope\n* Use `context.token` to make authenticated API calls\n\n## Using as an MCP gateway\n\nThe LangSmith Tool Server can act as an MCP gateway, aggregating tools from multiple MCP servers into a single endpoint. Configure MCP servers in your `toolkit.toml`:\n\nAll tools from connected MCP servers are exposed through your server's `/mcp` endpoint. MCP tools are prefixed with their server name to avoid conflicts (e.g., `weather.get_forecast`, `math.add`).\n\n## Custom authentication\n\nCustom authentication allows you to validate requests and integrate with your identity provider. Define an authentication handler in your `auth.py` file:\n\nThe handler runs on every request and must return a dict with `identity` (and optionally `permissions`).\n\n<Callout icon=\"pen-to-square\" iconType=\"regular\">\n  [Edit the source of this page on GitHub.](https://github.com/langchain-ai/docs/edit/main/src/langsmith/agent-builder-mcp-framework.mdx)\n</Callout>\n\n<Tip icon=\"terminal\" iconType=\"regular\">\n  [Connect these docs programmatically](/use-these-docs) to Claude, VSCode, and more via MCP for real-time answers.\n</Tip>",
+  "code_samples": [
+    {
+      "code": "Create a new toolkit:",
+      "language": "unknown"
+    },
+    {
+      "code": "This creates a toolkit with the following structure:",
+      "language": "unknown"
+    },
+    {
+      "code": "Define your tools using the `@tool` decorator:",
+      "language": "unknown"
+    },
+    {
+      "code": "Run the server:",
+      "language": "unknown"
+    },
+    {
+      "code": "Your tool server will start on `http://localhost:8000`.\n\n## Simple client example\n\nHere's a simple example that lists available tools and calls the `add` tool:",
+      "language": "unknown"
+    },
+    {
+      "code": "## Adding OAuth authentication\n\nFor tools that need to access third-party APIs (like Google, GitHub, Slack, etc.), you can use OAuth authentication with [Agent Auth](/langsmith/agent-auth).\n\nBefore using OAuth in your tools, you'll need to configure an OAuth provider in your LangSmith workspace settings. See the [Agent Auth documentation](/langsmith/agent-auth) for setup instructions.\n\nOnce configured, specify the `auth_provider` in your tool decorator:",
+      "language": "unknown"
+    },
+    {
+      "code": "Tools with `auth_provider` must:\n\n* Have `context: Context` as the first parameter\n* Specify at least one scope\n* Use `context.token` to make authenticated API calls\n\n## Using as an MCP gateway\n\nThe LangSmith Tool Server can act as an MCP gateway, aggregating tools from multiple MCP servers into a single endpoint. Configure MCP servers in your `toolkit.toml`:",
+      "language": "unknown"
+    },
+    {
+      "code": "All tools from connected MCP servers are exposed through your server's `/mcp` endpoint. MCP tools are prefixed with their server name to avoid conflicts (e.g., `weather.get_forecast`, `math.add`).\n\n## Custom authentication\n\nCustom authentication allows you to validate requests and integrate with your identity provider. Define an authentication handler in your `auth.py` file:",
+      "language": "unknown"
+    }
+  ],
+  "headings": [
+    {
+      "level": "h2",
+      "text": "Quick start",
+      "id": "quick-start"
+    },
+    {
+      "level": "h2",
+      "text": "Simple client example",
+      "id": "simple-client-example"
+    },
+    {
+      "level": "h2",
+      "text": "Adding OAuth authentication",
+      "id": "adding-oauth-authentication"
+    },
+    {
+      "level": "h2",
+      "text": "Using as an MCP gateway",
+      "id": "using-as-an-mcp-gateway"
+    },
+    {
+      "level": "h2",
+      "text": "Custom authentication",
+      "id": "custom-authentication"
+    }
+  ],
+  "url": "llms-txt#langsmith-tool-server",
+  "links": []
+}

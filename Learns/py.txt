@@ -1,0 +1,1516 @@
+py
+
+pyenv 管理多版本 nvm
+pip 包管理工具 npm
+pipx 命令行工具 npx
+poetry / pipenv 高级依赖管理工具 pnpm/yarn
+
+虚拟环境 venv
+	node_modules
+	python -m venv venv ？
+
+VS Code + 插件
+	Python（官方插件）
+	Pylance（代码提示）
+	Black Formatter（自动格式化）
+
+变量与类型
+	动态类型语言，无需声明类型
+	x = 10
+
+数据结构
+	list 列表 = Array
+		arr = [1, 2, 3]
+	tuple 元组 = 不可变的数组
+		tup = (1, 2, 3)
+	set 集合 = Set
+		s = {1, 2, 3}
+	dict 字典 = Object
+		user = {"name": "Alice", "age": 20}
+
+条件
+	缩进是语法，没有大括号
+		if x > 5:
+		    print("x > 5")
+		elif x == 5:
+		    print("x == 5")
+		else:
+		    print("x < 5")
+
+循环
+	for i in [1, 2, 3]:
+	    print(i)
+
+	while x > 0:
+	    print(x)
+	    x -= 1
+
+函数
+	def add(a, b=1):
+	    return a + b
+
+导入
+	import math
+	from math import sqrt
+
+默认参数
+	def add(a, b=1):
+	    return a + b
+
+可变参数
+	*args 位置参数 = ...args
+	**kwargs 关键字参数 = 对象参数
+
+	def demo(*args, **kwargs):
+	demo(1, 2, 3, name="Alice", age=20)
+	# args: (1, 2, 3)
+	# kwargs: {'name': 'Alice', 'age': 20}
+
+闭包
+	def outer(x):
+	    def inner(y):
+	        return x + y
+	    return inner
+
+装饰器
+	def timer(fn):
+	    def wrapper(*args, **kwargs):
+	        return fn(*args, **kwargs)
+	    return wrapper
+
+	@timer
+	def slow():
+		pass
+
+类与对象
+	class Person:
+	    def __init__(self, name, age):
+	    	pass
+	    def say_hello(self):
+	    	pass
+
+	p = Person("Alice", 20)
+	p.say_hello()
+
+继承
+class Student(Person):
+    def __init__(self, name, age, school):
+        super().__init__(name, age)
+    def say_hello(self):
+    	pass
+
+抽象基类
+	class Shape(ABC):
+	    @abstractmethod
+	    def area(self):
+	        pass
+
+魔术方法
+	__str__：对象的“可读字符串”
+	__repr__：调试时的官方字符串
+	__len__：定义 len(obj) 的行为
+	__getitem__：支持下标访问
+
+class Book:
+    def __init__(self, title, pages):
+    	pass
+    def __str__(self):
+    	pass
+    def __len__(self):
+    	pass
+
+异常处理
+	try:
+		pass
+	except ZeroDivisionError as e:
+		pass
+	finally:
+		pass
+
+自定义异常
+	class MyError(Exception):
+	    pass
+
+	def check(n):
+		raise MyError("不能是负数")
+        
+文件读写
+	with open("data.txt", "w", encoding="utf-8") as f:
+	    f.write("Hello Python\n")
+
+	with open("data.txt", "r", encoding="utf-8") as f:
+	    content = f.read()
+
+按行读取
+	with open("data.txt", "r", encoding="utf-8") as f:
+	    for line in f:
+	        print(line.strip())
+
+JSON 处理
+	import json
+
+	user = {"name": "Alice", "age": 20}
+
+	# 写入
+	with open("user.json", "w", encoding="utf-8") as f:
+	    json.dump(user, f)
+
+	# 读取
+	with open("user.json", "r", encoding="utf-8") as f:
+	    data = json.load(f)
+	    print(data)
+
+列表推导式 = map + filter
+	[表达式 for 元素 in 可迭代对象 if 条件]
+
+	nums = [1, 2, 3, 4, 5]
+	squares = [x * x for x in nums]
+	evens = [x for x in nums if x % 2 == 0]
+
+迭代器
+	任意实现 __iter__ 和 __next__ 的对象
+
+	nums = [1, 2, 3]
+	it = iter(nums)
+	print(next(it))  # 1
+
+生成器函数
+	使用 yield 关键字
+
+	def my_gen():
+	    yield 1
+	    yield 2
+	    yield 3
+
+	for x in my_gen():
+	    print(x)
+
+无限序列
+	def infinite_counter(start=0):
+	    while True:
+	        yield start
+	        start += 1
+
+	for n in infinite_counter(10):
+	    if n > 15: break
+	    print(n)
+
+上下文管理器
+	通过 with 管理资源，自动调用 __enter__ 和 __exit__
+
+自定义上下文管理器
+	class MyResource:
+	    def __enter__(self):
+	        print("资源开启")
+	        return self
+	    def __exit__(self, exc_type, exc_val, exc_tb):
+	        print("资源关闭")
+
+	with MyResource():
+	    print("处理中...")
+
+类装饰器
+	def singleton(cls):
+	    instances = {}
+	    def get_instance(*args, **kwargs):
+	        if cls not in instances:
+	            instances[cls] = cls(*args, **kwargs)
+	        return instances[cls]
+	    return get_instance
+
+	@singleton
+	class DB:
+	    pass
+
+	db1 = DB()
+	db2 = DB()
+	print(db1 is db2)  # True
+
+内置装饰器
+	@staticmethod
+	@classmethod
+	@property
+
+	class Circle:
+	    @property
+	    def area(self):
+	        return 3.14 * self.r * self.r
+
+	c = Circle(5)
+	print(c.area)  # 78.5
+
+内置函数
+	nums = [1, 2, 3, 4]
+	print(list(map(lambda x: x*x, nums)))     # [1, 4, 9, 16]
+	print(list(filter(lambda x: x%2==0, nums)))  # [2, 4]
+	print(sum(nums))   # 10
+
+functools
+	from functools import reduce, lru_cache
+
+	nums = [1, 2, 3, 4]
+	print(reduce(lambda a, b: a+b, nums))  # 10
+
+	@lru_cache(maxsize=128)
+	def fib(n):
+	    if n < 2: return n
+	    return fib(n-1) + fib(n-2)
+	print(fib(35))
+
+itertools
+	import itertools
+
+	# 无限计数器
+	for n in itertools.count(10):
+	    if n > 15: break
+	    print(n)
+
+	# 笛卡尔积
+	print(list(itertools.product([1,2], ['a','b'])))
+	# [(1, 'a'), (1, 'b'), (2, 'a'), (2, 'b')]
+
+模块 文件即模块
+	# math_utils.py
+	def add(a, b): return a+b
+
+	from math_utils import add
+	print(add(2, 3))
+
+包 目录
+	my_package/
+	  __init__.py
+	  utils.py
+
+	from my_package.utils import foo
+
+相对导入
+	from .utils import foo   # 同目录
+	from ..core import bar   # 上一级目录
+
+类型提示
+	def add(a: int, b: int) -> int:
+	    return a + b
+
+Optional & Union
+	from typing import Optional, Union
+
+	def greet(name: Optional[str] = None) -> str:
+	    return f"Hi {name or 'Guest'}"
+
+	def parse(x: Union[int, str]) -> str:
+	    return str(x)
+
+List / Dict
+	from typing import List, Dict
+
+	def sum_list(nums: List[int]) -> int:
+	    return sum(nums)
+
+	def get_user() -> Dict[str, str]:
+	    return {"name": "Alice", "age": "20"}
+
+模块的概念
+	变量
+	函数
+	类
+	可执行语句（如 if __name__ == "__main__"）
+
+包的概念
+	多个模块的集合
+	本质上是一个包含 __init__.py 文件的文件夹
+
+__init__.py 的作用
+	表示当前目录是一个包
+	可在其中定义包级别变量或快捷导入
+	from .string_utils import say_hello
+
+常用标准库简介
+	math		数学函数库
+	random		随机数生成
+	datetime	日期与时间
+	os			操作系统接口
+	sys			Python运行时参数
+	json		JSON序列化与反序列化
+	re			正则表达式
+	logging		日志系统
+	collections	高级数据结构（如 deque, Counter）
+	itertools	高效迭代工具
+
+PEP8规范
+	？
+
+类属性与实例属性
+	类属性	定义在类体中（方法外）	类名.属性 或 实例.属性
+	实例属性	定义在 __init__ 中	实例.属性
+
+	class Dog:
+	    species = "Canine"  # 类属性
+
+	    def __init__(self, name):
+	        self.name = name  # 实例属性
+
+	dog1 = Dog("旺财")
+	print(Dog.species)
+	print(dog1.name)
+
+私有属性与方法
+	_var	约定为内部使用（非强制）
+	__var	真正的私有属性（名称改写）
+
+	class Account:
+	    def __init__(self, balance):
+	        self.__balance = balance
+
+使用 property 装饰器
+	class Circle:
+	    def __init__(self, radius):
+	        self._radius = radius
+
+	    @property
+	    def radius(self):
+	        return self._radius
+
+	    @radius.setter
+	    def radius(self, value):
+	        if value <= 0:
+	            raise ValueError("半径必须大于0")
+	        self._radius = value
+
+	c = Circle(5)
+	c.radius = 10
+	print(c.radius)
+
+super() 调用父类方法
+	class Student(Person):
+	    def __init__(self, name, age):
+	        super().__init__(name, age)
+
+	    def say_hi(self):
+	        super().say_hi()
+
+类型检查与继承关系
+	print(isinstance(d, Dog))      # True
+	print(isinstance(d, Animal))   # True
+	print(issubclass(Dog, Animal)) # True
+
+魔术方法
+	__init__	初始化对象
+	__str__		自定义打印输出
+	__len__		支持 len()
+	__eq__		支持 == 比较
+	__add__		定义 + 操作
+	__iter__	让对象可迭代
+	__getitem__	支持索引访问
+
+可迭代对象与迭代器的区别
+	Iterable（可迭代对象）	能被 for 循环的对象	list, str, tuple, dict, set, 文件对象等
+	Iterator（迭代器）	实现了 __next__() 方法，可逐个取值	iter() 生成的对象
+
+	from collections.abc import Iterable, Iterator
+	print(isinstance([1,2,3], Iterable))   # True
+	print(isinstance([1,2,3], Iterator))   # False
+
+将可迭代对象转为迭代器
+	lst = [1, 2, 3]
+	it = iter(lst)
+	print(next(it))  # 1
+	print(next(it))  # 2
+	迭代器取尽后会抛出：StopIteration
+
+自定义迭代器类
+	class MyRange:
+	    def __init__(self, start, end):
+	        self.current = start
+	        self.end = end
+
+	    def __iter__(self):
+	        return self  # 自身就是迭代器
+
+	    def __next__(self):
+	        if self.current >= self.end:
+	            raise StopIteration
+	        val = self.current
+	        self.current += 1
+	        return val
+	for i in MyRange(1, 5):
+	    print(i)
+
+自定义可迭代对象
+	？
+
+生成器表达式
+	gen = (x * x for x in range(5))
+	print(next(gen))  # 0
+
+yield 定义生成器函数
+	def count_up_to(n):
+	    count = 1
+	    while count <= n:
+	        yield count
+	        count += 1
+
+	for num in count_up_to(3):
+	    print(num)
+
+yield from 用法
+	def sub_gen():
+	    yield 1
+	    yield 2
+
+	def main_gen():
+	    yield from sub_gen()
+	    yield 3
+
+	print(list(main_gen()))  # [1, 2, 3]
+
+函数是一等公民
+	被赋值给变量
+	被当作参数传递
+	被当作返回值返回
+
+闭包概念
+	内部函数引用外部函数的变量时
+
+装饰器带参数
+	def log(prefix):
+	    def decorator(func):
+	        def wrapper(*args, **kwargs):
+	            print(f"[{prefix}] 开始执行 {func.__name__}")
+	            result = func(*args, **kwargs)
+	            print(f"[{prefix}] 执行结束")
+	            return result
+	        return wrapper
+	    return decorator
+
+	@log("INFO")
+	def add(a, b):
+	    return a + b
+
+	print(add(3, 5))
+
+保留函数元信息
+	functools.wraps 可以保持原函数的 __name__ 和文档信息
+
+	from functools import wraps
+
+	def decorator(func):
+	    @wraps(func)
+	    def wrapper(*args, **kwargs):
+	        return func(*args, **kwargs)
+	    return wrapper
+
+组合多个装饰器
+	从下到上装饰，从上到下执行
+
+列表推导式
+	本质：语法糖（等价于for循环生成列表）
+	evens = [x for x in range(10) if x % 2 == 0]
+
+列表切片
+	nums = [0, 1, 2, 3, 4, 5]
+	print(nums[::2])  # [0, 2, 4]
+	print(nums[::-1]) # 反转
+
+列表切片赋值
+	nums[1:3] = [9, 9]
+
+列表深拷贝与浅拷贝
+	import copy
+	a = [[1, 2], [3, 4]]
+	b = a.copy()          # 浅拷贝，共享子对象
+	c = copy.deepcopy(a)  # 深拷贝，完全独立
+
+字典推导式
+	squares = {x: x*x for x in range(5)}
+
+字典方法
+	get(key, default)	获取键值，不存在则返回默认值
+	items()				返回键值对列表
+	update()			批量更新字典
+	setdefault()		若键不存在则设定默认值
+
+合并多个字典
+	d1 = {"x": 1}
+	d2 = {"y": 2}
+	d3 = {**d1, **d2}
+
+集合推导式
+	s = {x for x in range(10) if x % 2 == 0}
+
+集合去重
+	nums = [1, 2, 2, 3, 3, 4]
+	unique = set(nums)  # 去重
+
+集合运算
+	a = {1, 2, 3}
+	b = {3, 4, 5}
+	print(a | b)  # 并集
+	print(a & b)  # 交集
+	print(a - b)  # 差集
+
+元组解包
+	a, b = (1, 2)
+	x, y, *rest = [10, 20, 30, 40] // *rest 可用于收集多余项
+
+Lambda 表达式
+	add = lambda a, b: a + b
+	print(add(2, 3))
+
+map() 映射函数
+	[str.upper(name) for name in names]
+
+	names = ["alice", "bob", "carl"]
+	upper_names = map(str.upper, names)
+	print(list(upper_names))
+
+filter() 过滤函数
+	nums = [1, 2, 3, 4, 5]
+	evens = filter(lambda x: x % 2 == 0, nums)
+	print(list(evens))
+
+reduce() 聚合计算
+	(((1 + 2) + 3) + 4)
+
+	from functools import reduce
+	nums = [1, 2, 3, 4]
+	result = reduce(lambda a, b: a + b, nums)
+	print(result)
+
+sorted() 高级排序
+	data = [("Alice", 25), ("Bob", 18), ("Carl", 30)]
+	print(sorted(data, key=lambda x: x[1]))  # 按年龄排序
+
+	sorted(data, key=lambda x: x[1], reverse=True) # 倒序
+
+zip() 同步遍历
+	names = ["Alice", "Bob", "Carl"]
+	scores = [85, 90, 78]
+	for name, score in zip(names, scores):
+	    print(name, score)
+
+	names, scores = zip(*[("A", 1), ("B", 2)]) # 反向解包
+
+条件表达式 + 列表推导式
+	nums = [1, -2, 3, -4]
+	positive = [x if x > 0 else 0 for x in nums]
+
+Lambda表达式（匿名函数）
+	lambda 参数1, 参数2, ... : 表达式
+	只能包含一个表达式
+	无需使用 return，表达式的结果会自动返回
+
+模块搜索路径与 sys.path
+	sys.path.append("/path/to/my/modules") # 通过添加路径让 Python 识别自定义模块
+
+包（Package）
+	一个包含 __init__.py 文件的文件夹
+	from my_package import module_a # 导入包内模块
+	from my_package.module_a import func_a # 或从模块导入函数
+
+虚拟环境（venv）与依赖管理
+	# 创建虚拟环境
+	python -m venv venv
+
+	# 激活环境
+	source venv/bin/activate   # macOS/Linux
+	venv\Scripts\activate      # Windows
+
+	# 安装依赖
+	pip install flask
+
+	# 导出依赖
+	pip freeze > requirements.txt
+
+	# 根据依赖文件安装
+	pip install -r requirements.txt
+
+__init__() 构造方法
+	构造函数在创建对象时自动调用，用于初始化属性
+	self 代表当前对象的引用
+	每个方法的第一个参数必须是 self（调用时可省略）
+
+实例属性与实例方法
+	class Cat:
+	    def __init__(self, name):
+	        self.name = name # 实例属性
+
+	    def speak(self): # 实例方法
+	        print(f"{self.name}：喵～")
+
+类属性与类方法
+	类属性：属于类本身，所有实例共享。
+	类方法：通过 @classmethod 装饰器定义，第一个参数为 cls
+
+	class Dog:
+	    species = "犬科动物" # 类属性
+
+	    def __init__(self, name):
+	        self.name = name
+
+	    @classmethod
+	    def show_species(cls): # 类方法
+	        print(f"这是一个 {cls.species}")
+	Dog.show_species()
+
+静态方法
+	与类和对象都无关，只是逻辑上属于类的函数
+
+	class MathUtil:
+	    @staticmethod
+	    def add(a, b):
+	        return a + b
+
+	print(MathUtil.add(2, 3))
+
+私有属性
+	通过命名约定实现封装
+	_var：受保护属性（约定不直接访问）
+	__var：私有属性（名称会被改写）
+
+	class Account:
+	    def __init__(self, balance):
+	        self.__balance = balance
+
+	    def deposit(self, amount):
+	        self.__balance += amount
+
+	    def show_balance(self):
+	        print(f"余额：{self.__balance}")
+
+	acc = Account(100)
+	acc.deposit(50)
+	acc.show_balance()
+
+super() 调用父类方法
+	class Animal:
+	    def __init__(self, name):
+	        self.name = name
+
+	class Dog(Animal):
+	    def __init__(self, name, breed):
+	        super().__init__(name)
+	        self.breed = breed
+
+	dog = Dog("小黑", "柴犬")
+	print(dog.name, dog.breed)
+
+多重继承
+	谨慎使用
+
+	class A:
+	    def hello(self): print("A")
+
+	class B:
+	    def hello(self): print("B")
+
+	class C(A, B):
+	    pass
+
+	c = C()
+	c.hello()  # 输出 A（按 MRO 顺序）
+
+多态
+	class Animal:
+	    def speak(self): pass
+
+	class Cat(Animal):
+	    def speak(self): print("喵")
+
+	class Dog(Animal):
+	    def speak(self): print("汪")
+
+	for a in [Cat(), Dog()]:
+	    a.speak()
+
+抽象类（abc 模块）
+	用于定义接口规范
+
+	from abc import ABC, abstractmethod
+
+	class Animal(ABC):
+	    @abstractmethod
+	    def speak(self):
+	        pass
+
+	class Dog(Animal):
+	    def speak(self):
+	        print("汪")
+
+	Dog().speak()
+
+协议
+	不需要显式继承 Speakable
+	只要类实现了 speak 方法，就符合接口
+	支持静态类型检查（mypy/pyright）
+
+	from typing import Protocol
+
+	class Speakable(Protocol):
+	    def speak(self) -> None:
+	        ...
+
+	class Dog:
+	    def speak(self) -> None:
+	        print("汪")
+
+	def greet(animal: Speakable):
+	    animal.speak()
+
+	greet(Dog())  # 输出 "汪"
+
+运算符重载
+	class Vector:
+	    def __init__(self, x, y):
+	        self.x, self.y = x, y
+
+	    def __add__(self, other):
+	        return Vector(self.x + other.x, self.y + other.y)
+
+	    def __str__(self):
+	        return f"({self.x}, {self.y})"
+
+	v1 = Vector(1, 2)
+	v2 = Vector(3, 4)
+	print(v1 + v2)  # (4, 6)
+
+可调用对象（__call__）
+	class Counter:
+	    def __init__(self):
+	        self.count = 0
+	    def __call__(self):
+	        self.count += 1
+	        print(self.count)
+
+	c = Counter()
+	c()  # 1
+	c()  # 2
+
+对象比较与排序
+	class Person:
+	    def __init__(self, age):
+	        self.age = age
+
+	    def __lt__(self, other):  # <
+	        return self.age < other.age
+
+	p1, p2 = Person(20), Person(25) # 多重赋值
+	print(p1 < p2)  # True
+
+异常处理
+	try:
+	    f = open("data.txt", "r")
+	except FileNotFoundError:
+	    print("文件不存在")
+	except Exception:
+	    print("Exception")
+	else:
+	    print("文件打开成功")
+	finally:
+	    print("执行清理操作（如关闭文件）")
+
+抛出异常
+	def divide(a, b):
+	    if b == 0:
+	        raise ValueError("除数不能为0")
+	    return a / b
+
+自定义异常类
+	继承自 Exception
+	class MyError(Exception):
+	    pass
+
+打开与关闭文件
+	f = open("data.txt", "r", encoding="utf-8")
+	content = f.read()
+	print(content)
+	f.close()
+
+	'r'	读（默认）
+	'w'	写（覆盖）
+	'a'	追加
+	'rb' / 'wb'	二进制模式
+
+写入文件
+	with open("output.txt", "w", encoding="utf-8") as f:
+	    f.write("Hello Python!\n")
+	    f.write("第二行文字")
+
+追加文件
+	with open("output.txt", "a", encoding="utf-8") as f:
+	    f.write("\n追加一行")
+
+读写二进制文件
+	with open("image.png", "rb") as f:
+	    data = f.read()
+
+	with open("copy.png", "wb") as f:
+	    f.write(data)
+
+文件与路径操作
+	import os
+	print(os.getcwd())       # 当前路径
+	os.mkdir("test_dir")     # 新建文件夹
+	os.remove("output.txt")  # 删除文件
+
+pathlib 模块
+	from pathlib import Path
+	p = Path("example.txt")
+	if p.exists():
+	    print(p.read_text(encoding="utf-8"))
+
+文件与JSON数据
+	import json
+
+	# 写入 JSON
+	data = {"name": "Tom", "age": 20}
+	with open("user.json", "w", encoding="utf-8") as f:
+	    json.dump(data, f, ensure_ascii=False, indent=2)
+
+	# 读取 JSON
+	with open("user.json", "r", encoding="utf-8") as f:
+	    user = json.load(f)
+	print(user)
+
+CSV 文件操作
+	import csv
+
+	# 写入
+	with open("data.csv", "w", newline="", encoding="utf-8") as f:
+	    writer = csv.writer(f)
+	    writer.writerow(["name", "age"])
+	    writer.writerow(["Alice", 20])
+
+	# 读取
+	with open("data.csv", "r", encoding="utf-8") as f:
+	    reader = csv.reader(f)
+	    for row in reader:
+	        print(row)
+
+pickle 模块（保存Python对象）
+	import pickle
+
+	data = {"x": [1, 2, 3]}
+	with open("data.pkl", "wb") as f:
+	    pickle.dump(data, f)
+
+	with open("data.pkl", "rb") as f:
+	    obj = pickle.load(f)
+	print(obj)
+
+标准库
+	系统操作	os, sys, shutil, pathlib	文件系统、环境变量、路径管理
+	日期时间	datetime, time	时间处理
+	数据结构	collections, heapq	队列、栈、堆等
+	正则表达式	re	模式匹配、字符串解析
+	数学与随机	math, random	数学函数、随机数
+	网络与请求	urllib, socket	网络通信
+	序列化	json, pickle	数据保存、传输
+	工具	itertools, functools	高阶函数、迭代器工具
+
+os 模块
+	操作系统接口
+
+	import os
+	print(os.getcwd())         # 当前工作目录
+	os.mkdir("new_folder")     # 创建文件夹
+	os.rename("old.txt", "new.txt")  # 重命名
+	os.remove("new.txt")       # 删除文件
+	print(os.environ["PATH"])
+	path = os.path.join("data", "test.txt")
+
+sys 模块
+	系统级控制
+
+	import sys
+	print(sys.version)   # Python 版本
+	print(sys.argv)      # 命令行参数
+	sys.exit(0)          # 安全退出程序
+
+	# demo.py
+	import sys
+	name = sys.argv[1]
+	print(f"Hello, {name}")
+
+shutil 模块
+	文件与目录操作
+
+	import shutil
+	shutil.copy("a.txt", "b.txt")
+	shutil.move("b.txt", "backup/")
+	shutil.rmtree("backup")  # 删除整个目录
+
+pathlib 模块
+	路径管理（推荐）
+
+	from pathlib import Path
+	p = Path("example.txt")
+	if not p.exists():
+	    p.write_text("Hello, world!", encoding="utf-8")
+
+	print(p.read_text(encoding="utf-8"))
+	print(p.parent)  # 上级目录
+
+datetime 模块
+	from datetime import datetime, timedelta
+	now = datetime.now()
+	print(now)                      # 当前时间
+	print(now.strftime("%Y-%m-%d")) # 格式化
+
+	delta = timedelta(days=3) # 时间差运算
+	print(now + delta)
+
+time 模块
+	import time
+	print(time.time())         # 时间戳
+	time.sleep(2)              # 暂停 2 秒
+
+re 模块
+	import re
+	text = "Email me at test123@gmail.com"
+	pattern = r"\w+@\w+\.\w+"
+	result = re.findall(pattern, text)
+	print(result)
+
+	# 分组提取
+	text = "Phone: 010-1234"
+	pattern = r"(\d{3})-(\d{4})"
+	m = re.search(pattern, text)
+	print(m.group(1))  # 010
+	print(m.group(2))  # 1234
+
+	# 字符串替换
+	text = "cat bat mat"
+	print(re.sub("at", "og", text))
+	# 输出：cog bog mog
+
+	# 编译正则（提高性能）
+	pattern = re.compile(r"\d+")
+	print(pattern.findall("abc123xyz456"))
+
+collections 模块
+	# Counter：计数器
+	from collections import Counter
+	cnt = Counter("banana")
+	print(cnt)  # Counter({'a': 3, 'n': 2, 'b': 1})
+
+	# deque：双端队列
+	from collections import deque
+	q = deque([1, 2, 3])
+	q.appendleft(0)
+	print(q)
+
+
+	# defaultdict：带默认值的字典
+	from collections import defaultdict
+	d = defaultdict(int)
+	d["a"] += 1
+	print(d["a"])  # 1
+
+itertools 模块
+	import itertools
+	for combo in itertools.combinations("ABC", 2):
+	    print(combo)
+
+functools 模块
+	from functools import reduce
+	nums = [1, 2, 3, 4]
+	total = reduce(lambda x, y: x + y, nums)
+	print(total)
+
+requests
+	# 网络请求
+	import requests
+	r = requests.get("https://jsonplaceholder.typicode.com/todos/1")
+	print(r.status_code)
+	print(r.json())
+
+numpy / pandas
+	# 数据分析
+	import numpy as np
+	import pandas as pd
+
+	arr = np.array([1, 2, 3])
+	print(arr.mean())
+
+	df = pd.DataFrame({"a": [1, 2], "b": [3, 4]})
+	print(df.describe())
+
+字符串插值
+	f"文本 {表达式} 文本"
+	字符串前加 f 或 F → 表示一个 f-string
+	大括号 {} 内可以放任意 Python 表达式（表达式计算、调用函数、格式化输出、对象属性访问）
+
+__slots__ 限制属性
+	限制对象能有哪些属性可以使用
+	默认情况下对象的属性存储在一个字典中，可动态地添加属性
+
+类属性与实例属性的区别
+	实例属性	__init__内	self.xxx					属于单个对象
+	类属性	类体中定义	ClassName.xxx或obj.xxx		所有实例共享
+
+静态方法（@staticmethod）与类方法（@classmethod）
+	静态方法不依赖类或实例，适合逻辑上属于类但不访问类属性的函数。
+		class Math:
+		    @staticmethod
+		    def add(a, b):
+		    	return a + b
+		print(Math.add(2, 3))  # 5
+
+	类方法的第一个参数是 cls，表示类本身。可用于创建类的“工厂方法”。
+		class Person:
+		    def __init__(self, name):
+		        self.name = name
+
+		    @classmethod
+		    def from_birth_year(cls, name, year):
+		        age = 2025 - year
+		        return cls(f"{name} ({age}岁)")
+
+		p = Person.from_birth_year("Tom", 2000)
+		print(p.name)  # Tom (25岁)
+
+对象可哈希
+	class Student:
+	    def __init__(self, name, score):
+	        self.name = name
+	        self.score = score
+	    def __hash__(self):
+	        return hash((self.name, self.score))
+
+	a = Student("A", 90)
+	b = Student("B", 85)
+	print({a, b})  # 可放入集合
+
+
+元类（MetaClass）
+	# 类本身也是对象，由type创建
+	MyClass = type("MyClass", (object,), {"x": 42})
+	obj = MyClass()
+	print(obj.x)  # 42
+
+可迭代对象（Iterable）
+	一个对象若能被 for ... in ... 循环遍历，就称为可迭代对象
+	必须实现 __iter__() 方法
+	常见可迭代类型：
+		list, tuple, dict, set, str
+		range()
+		自定义实现 __iter__ 方法的类
+
+	from collections.abc import Iterable
+	print(isinstance([1,2,3], Iterable))  # True
+	print(isinstance(123, Iterable))      # False
+
+	nums = [1, 2, 3]  # list 是可迭代对象
+	for x in nums:
+	    print(x)
+
+	it = iter(nums)  # it 是迭代器
+
+迭代器（Iterator）
+	迭代器是一个可被逐步取值的对象
+	必须实现两个方法：
+		__iter__() → 返回自身
+		__next__() → 返回下一个元素，如果没有元素了就抛出 StopIteration
+
+	nums = [1, 2, 3]
+	it = iter(nums)
+	print(next(it))  # 1
+	print(next(it))  # 2
+	print(next(it))  # 3
+
+Iterable vs Iterator 的区别
+	特性							Iterable（可迭代对象）		Iterator（迭代器）
+	方法							__iter__()				__iter__() + __next__()
+	是否惰性						不是，容器已经保存数据		是，按需生成数据
+	是否可用 for 循环				是						是
+	是否可以被 next() 调用			不是（必须先 iter()）		是
+	示例							list, tuple, dict, str	iter(list), file 对象, generator
+
+	关系 Iterable → 通过 iter() → Iterator Iterator 既是 Iterable 也是 Iterator
+
+for流程
+	for x in obj: 的内部等价于：
+		it = iter(obj)           # 调用 obj.__iter__()
+		while True:
+		    try:
+		        x = next(it)     # 调用迭代器的 __next__()
+		    except StopIteration:
+		        break
+
+惰性计算
+	所有数据按需生成
+	节省内存
+
+	nums = (i for i in range(100000000))  # 生成器表达式
+	print(next(nums))  # 0
+	print(next(nums))  # 1
+
+生成器
+	一种特殊的迭代器
+	通过 yield 关键字定义
+
+	def count_up_to(n):
+	    count = 1
+	    while count <= n:
+	        yield count
+	        count += 1
+
+	for num in count_up_to(5):
+	    print(num)
+
+
+yield 与 return 的区别
+	return	立即结束函数并返回值
+	yield	暂停函数，返回一个值，下次继续
+
+生成器表达式
+	类似列表推导式，但使用圆括号
+	优点：节省内存，延迟计算
+
+	squares = (x * x for x in range(5))
+	for s in squares:
+	    print(s)
+
+send() 与生成器交互
+	def greeter():
+	    name = yield "What is your name?"
+	    yield f"Hello, {name}!"
+
+	g = greeter()
+	print(next(g))       # 启动生成器 → "What is your name?"
+	print(g.send("Tom")) # 向生成器发送值 → "Hello, Tom!"
+
+yield from 子生成器
+	生成器嵌套时，可简化写法
+
+	def subgen():
+	    yield 1
+	    yield 2
+
+	def main_gen():
+	    yield from subgen()
+	    yield 3
+
+	print(list(main_gen()))  # [1, 2, 3]
+
+数据类（dataclasses）
+	from dataclasses import dataclass
+
+	@dataclass
+	class Point:
+	    x: int
+	    y: int
+
+	p = Point(3, 4)
+	print(p)  # Point(x=3, y=4)
+
+	自动生成：
+		__init__
+		__repr__
+		__eq__
+
+类的本质
+	→ 所有类的类型都是 type
+	class A: pass
+	print(type(A))  # <class 'type'>
+
+自定义元类
+	class Meta(type):
+	    def __new__(cls, name, bases, dct):
+	        print(f"创建类: {name}")
+	        return super().__new__(cls, name, bases, dct)
+
+	class MyClass(metaclass=Meta):
+	    pass
+
+类型提示
+	用于提高代码的可读性和可维护性
+	解释器不会强制检查类型
+
+	def add(a: int, b: int) -> int:
+	    return a + b
+
+类型系统常见注解
+	类型注解								含义						示例
+	int, float, str, bool				基本类型					x: int = 10
+	List[T], Dict[K, V]					容器泛型					List[int], Dict[str, float]
+	Optional[T]							允许 None 的类型			Optional[str] 等价于 Union[str, None]
+	Union[A, B]							多种类型之一				Union[int, str]
+	Any									任意类型（放弃类型检查）	x: Any
+	Callable[[ArgType], ReturnType]		函数类型					Callable[[int, int], int]
+
+泛型
+	本质是让类型参数化
+
+	from typing import TypeVar
+	T = TypeVar("T")  # 定义一个类型变量
+	def echo(value: T) -> T:
+	    return value
+
+	print(echo(123))     # int
+	print(echo("hello")) # str
+
+TypeVar
+	用于 定义类型变量
+	只影响 静态类型检查，运行时不会限制类型
+
+	# T 是类型变量名，可以随便取
+	# "T" 字符串是类型变量的名字，用于调试和报错信息
+	from typing import TypeVar
+	T = TypeVar("T") 
+
+	T = TypeVar("T", bound=int)  # 只能是 int 或其子类
+	U = TypeVar("U", int, str) # 限制多个类型
+
+Generic
+	定义泛型类
+	泛型类 只是类型检查器的工具，运行时不会限制类型
+
+	from typing import Generic, TypeVar
+	T = TypeVar("T")  # 定义类型变量
+	class Box(Generic[T]):  # 泛型类
+	    def __init__(self, value: T):
+	        self.value = value
+
+	int_box = Box(123)       # 推断为 Box[int]
+	str_box = Box("hello")   # 推断为 Box[str]
+
+	# 指定类型
+	int_box: Box[int] = Box(123)
+	str_box: Box[str] = Box("hello")
+
+	# 多个类型变量
+	K = TypeVar("K")
+	V = TypeVar("V")
+	class Pair(Generic[K, V]): pass
+
+
+泛型类 vs 泛型函数
+	特性				泛型函数						泛型类
+	定义方式			使用 TypeVar					使用 Generic[T]
+	类型变量作用域		函数内						类内方法和属性
+	静态检查			函数参数和返回值				属性和方法类型
+	示例				def echo(value: T) -> T		class Box(Generic[T])
+
+泛型类的继承
+	class Base: pass
+	class Box(Base, Generic[T]): pass
+
+Protocol（结构化泛型接口）
+	from typing import Protocol
+
+	class Speakable(Protocol):
+	    def speak(self) -> None: ...
+
+	class Dog:
+	    def speak(self):
+	        print("Woof")
+
+	class Human:
+	    def speak(self):
+	        print("Hello")
+
+	def make_it_speak(obj: Speakable):
+	    obj.speak()
+
+	make_it_speak(Dog())
+	make_it_speak(Human())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+abs all any ascii bin breakpoint callable chr compile copyright credits delattr dir divmod eval exec exit filter format getattr globals hasattr hash help hex id input iter isinstance issubclass len license locals map max min next oct open ord print pow quit reversed repr round setattr sorted sum vars zip 
+
+object staticmethod classmethod type super int float complex _FormatMapMapping str bytes bytearray memoryview bool slice tuple list dict set frozenset enumerate range property _NotImplementedType _PathLike _SupportsIndex _SupportsTrunc _SupportsPow2 _SupportsPow3 ellipsis BaseException GeneratorExit KeyboardInterrupt SystemExit Exception StopIteration OSError EnvironmentError IOError ArithmeticError AssertionError AttributeError BufferError EOFError ImportError LookupError MemoryError NameError ReferenceError RuntimeError StopAsyncIteration SyntaxError SystemError TypeError ValueError FloatingPointError OverflowError ZeroDivisionError ModuleNotFoundError IndexError KeyError UnboundLocalError WindowsError BlockingIOError ChildProcessError ConnectionError BrokenPipeError ConnectionAbortedError ConnectionRefusedError ConnectionResetError FileExistsError FileNotFoundError InterruptedError IsADirectoryError NotADirectoryError PermissionError ProcessLookupError TimeoutError NotImplementedError RecursionError IndentationError TabError UnicodeError UnicodeDecodeError UnicodeEncodeError UnicodeTranslateError Warning UserWarning DeprecationWarning SyntaxWarning RuntimeWarning FutureWarning PendingDeprecationWarning ImportWarning UnicodeWarning BytesWarning ResourceWarning
+
+__doc__ __dict__ __slots__ __module__ __annotations__ __class__ __init__ __new__ __setattr__ __eq__ __ne__ __str__ __repr__ __hash__ __format__ __getattribute__ __delattr__ __sizeof__ __reduce__ __reduce_ex__ __dir__ __init_subclass__ __func__ __isabstractmethod__ __get__ __call__ __subclasses__ mro __instancecheck__ __subclasscheck__ __prepare__ __real__ __imag__ __numerator__ __denominator__ __conjugate__ __bit_length__ __to_bytes__ from_bytes __add__ __sub__ __mul__ __floordiv__ __truediv__ __mod__ __divmod__ __radd__ __rsub__ __rmul__ __rfloordiv__ __rtruediv__ __rmod__ __rdivmod__ __pow__ __rpow__ __and__ __or__ __xor__ __lshift__ __rshift__ __rand__ __ror__ __rxor__ __rlshift__ __rrshift__ __neg__ __pos__ __invert__ __trunc__ __ceil__ __floor__ __round__ __getnewargs__ __index__ __len__ __contains__ __ge__ __getitem__ __gt__ __iter__ __le__ __lt__ __mul__ __rmul__ __mod__ __getnewargs____iadd__ __imul__ __reversed__ __bool__ __enter__ __exit__ cast __setitem__ __delitem__ __release__ __hex__ __getinitargs__ __getitem____setitem____delitem____update__ __or__ __ior__ __fromkeys__ __reversed__ __copy__ __append__ __extend__ __pop__ __index__ __insert__ __remove__ __reverse__ __sort__ __iand__ __or____isub__ __xor__ __ixor__ __isdisjoint__ __issubset__ __issuperset__ __symmetric_difference__ __symmetric_difference_update__ __union__ __union____ __import__
+
+
+
+
+
+
+
+
+
+# 《Python语言从入门到精通》
+
+## 第一部分：快速入门（适合有编程经验的人）
+
+1. **开发环境**
+
+   * Python安装（pyenv / 官方安装包）
+   * 包管理工具（pip / pipx / poetry）
+   * 虚拟环境（venv vs conda）
+   * IDE/编辑器选择（VS Code + 插件）
+
+2. **语法速览（对比 JavaScript）**
+
+   * 变量与类型：`int`, `float`, `str`, `bool`, `None`（对比 `undefined/null`）
+   * 列表（list）、元组（tuple）、集合（set）、字典（dict） ← 对比 JS 的 `Array`、`Object`
+   * 条件与循环：`if/elif/else`、`for…in`、`while`
+   * 函数定义：`def` vs JS 的 `function` / 箭头函数
+   * 模块导入：`import` vs `require`/`import`
+
+3. **实战：第一个脚本**
+
+   * 解析命令行参数
+   * 简单爬取网页并输出文本（用 `requests`）
+
+---
+
+## 第二部分：核心语法与编程范式
+
+1. **函数与作用域**
+
+   * 参数传递、默认值、关键字参数
+   * 可变参数：`*args`、`**kwargs`
+   * 闭包与装饰器（对比 JS 高阶函数）
+
+2. **面向对象编程**
+
+   * 类与对象：`class`、构造函数 `__init__`
+   * 继承、多态、抽象基类
+   * 魔术方法：`__str__`、`__repr__`、`__len__` 等
+
+3. **异常处理**
+
+   * `try/except/finally`
+   * 自定义异常类
+
+4. **文件与IO**
+
+   * 文件读写（`with open`）
+   * JSON处理（`json` 模块）
+
+---
+
+## 第三部分：Python生态与进阶技能
+
+1. **模块与包**
+
+   * `__init__.py`
+   * 本地包开发
+   * pip 包安装与发布
+
+2. **测试**
+
+   * `unittest`
+   * `pytest`
+
+3. **虚拟环境与依赖管理**
+
+   * venv
+   * poetry/pipenv
+   * requirements.txt vs pyproject.toml
+
+4. **异步编程**
+
+   * `async/await`
+   * `asyncio` vs JS 的 `Promise`
+
+---
+
+## 第四部分：工程实践
+
+1. **代码规范**
+
+   * PEP8
+   * linter（flake8, pylint）
+   * formatter（black, isort）
+
+2. **调试与日志**
+
+   * `pdb`
+   * logging 模块
+
+3. **常用库**
+
+   * 网络请求：`requests`
+   * 数据处理：`pandas`
+   * 正则表达式：`re`
+   * 并发：`threading`、`multiprocessing`
+
+---
+
+## 第五部分：实战应用
+
+1. **Web 开发**
+
+   * Flask：快速入门 REST API
+   * FastAPI：现代异步 API 框架
+
+2. **脚本自动化**
+
+   * 文件批量处理
+   * 爬虫（BeautifulSoup / Scrapy）
+
+3. **数据分析与可视化**
+
+   * pandas / numpy
+   * matplotlib / seaborn
+
+4. **AI 与机器学习**
+
+   * PyTorch / TensorFlow 简介
+   * HuggingFace
+
+---
+
+## 第六部分：高级与精通
+
+1. **设计模式在Python中的应用**
+2. **元类与反射**
+3. **C 扩展与性能优化**
+4. **部署与分发**
+
+   * Docker + Python
+   * 打包工具（PyInstaller）
+
+

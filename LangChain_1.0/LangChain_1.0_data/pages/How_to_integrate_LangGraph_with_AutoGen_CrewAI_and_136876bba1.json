@@ -1,0 +1,38 @@
+{
+  "title": "How to integrate LangGraph with AutoGen, CrewAI, and other frameworks",
+  "content": "Source: https://docs.langchain.com/langsmith/autogen-integration\n\nThis guide shows how to integrate AutoGen agents with LangGraph to leverage features like persistence, streaming, and memory, and then deploy the integrated solution to LangSmith for scalable production use. In this guide we show how to build a LangGraph chatbot that integrates with AutoGen, but you can follow the same approach with other frameworks.\n\nIntegrating AutoGen with LangGraph provides several benefits:\n\n* Enhanced features: Add [persistence](/oss/python/langgraph/persistence), [streaming](/langsmith/streaming), [short and long-term memory](/oss/python/concepts/memory) and more to your AutoGen agents.\n* Multi-agent systems: Build [multi-agent systems](/oss/python/langchain/multi-agent) where individual agents are built with different frameworks.\n* Production deployment: Deploy your integrated solution to [LangSmith](/langsmith/home) for scalable production use.\n\n* Python 3.9+\n* Autogen: `pip install autogen`\n* LangGraph: `pip install langgraph`\n* OpenAI API key\n\nSet your your environment:\n\n## 1. Define AutoGen agent\n\nCreate an AutoGen agent that can execute code. This example is adapted from AutoGen's [official tutorials](https://github.com/microsoft/autogen/blob/0.2/notebook/agentchat_web_info.ipynb):\n\n## 2. Create the graph\n\nWe will now create a LangGraph chatbot graph that calls AutoGen agent.\n\n```python  theme={null}\nfrom langchain_core.messages import convert_to_openai_messages\nfrom langgraph.graph import StateGraph, MessagesState, START\nfrom langgraph.checkpoint.memory import MemorySaver\n\ndef call_autogen_agent(state: MessagesState):\n    # Convert LangGraph messages to OpenAI format for AutoGen\n    messages = convert_to_openai_messages(state[\"messages\"])\n\n# Get the last user message\n    last_message = messages[-1]\n\n# Pass previous message history as context (excluding the last message)\n    carryover = messages[:-1] if len(messages) > 1 else []\n\n# Initiate chat with AutoGen\n    response = user_proxy.initiate_chat(\n        autogen_agent,\n        message=last_message,\n        carryover=carryover\n    )\n\n# Extract the final response from the agent\n    final_content = response.chat_history[-1][\"content\"]\n\n# Return the response in LangGraph format\n    return {\"messages\": {\"role\": \"assistant\", \"content\": final_content}}",
+  "code_samples": [
+    {
+      "code": "## 1. Define AutoGen agent\n\nCreate an AutoGen agent that can execute code. This example is adapted from AutoGen's [official tutorials](https://github.com/microsoft/autogen/blob/0.2/notebook/agentchat_web_info.ipynb):",
+      "language": "unknown"
+    },
+    {
+      "code": "## 2. Create the graph\n\nWe will now create a LangGraph chatbot graph that calls AutoGen agent.",
+      "language": "unknown"
+    }
+  ],
+  "headings": [
+    {
+      "level": "h2",
+      "text": "Prerequisites",
+      "id": "prerequisites"
+    },
+    {
+      "level": "h2",
+      "text": "Setup",
+      "id": "setup"
+    },
+    {
+      "level": "h2",
+      "text": "1. Define AutoGen agent",
+      "id": "1.-define-autogen-agent"
+    },
+    {
+      "level": "h2",
+      "text": "2. Create the graph",
+      "id": "2.-create-the-graph"
+    }
+  ],
+  "url": "llms-txt#how-to-integrate-langgraph-with-autogen,-crewai,-and-other-frameworks",
+  "links": []
+}

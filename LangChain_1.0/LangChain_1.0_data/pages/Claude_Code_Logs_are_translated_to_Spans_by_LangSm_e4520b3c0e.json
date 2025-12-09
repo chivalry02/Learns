@@ -1,0 +1,8 @@
+{
+  "title": "Claude Code Logs are translated to Spans by LangSmith",
+  "content": "export OTEL_EXPORTER_OTLP_LOGS_ENDPOINT=https://api.smith.langchain.com/otel/v1/claude_code",
+  "code_samples": [],
+  "headings": [],
+  "url": "llms-txt#claude-code-logs-are-translated-to-spans-by-langsmith",
+  "links": []
+}

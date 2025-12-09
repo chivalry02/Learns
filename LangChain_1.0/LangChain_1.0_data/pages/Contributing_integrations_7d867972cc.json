@@ -1,0 +1,8 @@
+{
+  "title": "Contributing integrations",
+  "content": "Source: https://docs.langchain.com/oss/python/contributing/integrations-langgraph\n\n<Icon icon=\"plug-circle-plus\" size={32} />\n\n**Integrations are a core component of LangGraph.**\n\n<Callout icon=\"pen-to-square\" iconType=\"regular\">\n  [Edit the source of this page on GitHub.](https://github.com/langchain-ai/docs/edit/main/src/oss/contributing/integrations-langgraph.mdx)\n</Callout>\n\n<Tip icon=\"terminal\" iconType=\"regular\">\n  [Connect these docs programmatically](/use-these-docs) to Claude, VSCode, and more via MCP for real-time answers.\n</Tip>",
+  "code_samples": [],
+  "headings": [],
+  "url": "llms-txt#contributing-integrations",
+  "links": []
+}
